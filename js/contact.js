@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FIK.LAB — Contact form validation
+   FIKAYO.LAB — Contact form validation
    Rules required by the brief:
      1. No field may be empty
      2. The email address must be in a valid format

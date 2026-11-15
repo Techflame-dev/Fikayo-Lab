@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FIK.LAB — shared behaviour for every page
+   FIKAYO.LAB — shared behaviour for every page
    Theme toggle · mobile navigation · scroll effects · page transitions ·
    split-letter headlines · typewriter · count-up stats · live clock ·
    custom cursor · toast notifications

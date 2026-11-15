@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FIK.LAB — Projects page
+   FIKAYO.LAB — Projects page
    Category filter · case-study dialog with a screen gallery, built from
    the PROJECTS data array · simulated links
    ========================================================================== */

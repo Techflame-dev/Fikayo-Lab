@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FIK.LAB — Academic Planner
+   FIKAYO.LAB — Academic Planner
    Task manager (add · complete · delete · filter · persist) built on an
    array of task objects, plus a focus timer and the soundtrack controls.
    ========================================================================== */
@@ -481,7 +481,7 @@
     display.textContent = formatTime(remaining);
     timerBar.style.setProperty('--p', String(remaining / MODES[mode]));
     sessionsEl.textContent = sessions;
-    document.title = intervalId ? `${formatTime(remaining)} · ${mode === 'focus' ? 'Focus' : 'Break'} | FIK.LAB` : baseTitle;
+    document.title = intervalId ? `${formatTime(remaining)} · ${mode === 'focus' ? 'Focus' : 'Break'} | FIKAYO.LAB` : baseTitle;
   }
 
   function chime() {

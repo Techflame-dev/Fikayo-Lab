@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FIK.LAB — Student Portfolio & Academic Planner
+   FIKAYO.LAB — Student Portfolio & Academic Planner
    COS 106 · Introduction to Web Technologies
    One external stylesheet shared by every page.
 
@@ -724,7 +724,7 @@ body::after {
 }
 
 .page-wipe::after {
-  content: "FIK.LAB";
+  content: "FIKAYO.LAB";
   font-family: var(--font-display);
   font-size: clamp(2rem, 9vw, 6rem);
 }

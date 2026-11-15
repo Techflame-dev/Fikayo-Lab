@@ -1,4 +1,4 @@
-# FIK.LAB — Student Portfolio & Academic Planner
+# FIKAYO.LAB — Student Portfolio & Academic Planner
 
 A responsive, multi-page personal portfolio and academic management website for **Fikayomi Shonuyi**, designed and hand-coded with **HTML, CSS and vanilla JavaScript**. No frameworks, no templates and no build step.
 
