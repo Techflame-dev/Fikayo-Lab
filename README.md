@@ -2,7 +2,7 @@
 
 A responsive, multi-page personal portfolio and academic management website for **Fikayomi Shonuyi**, designed and hand-coded with **HTML, CSS and vanilla JavaScript**. No frameworks, no templates and no build step.
 
-**COS 106 · Introduction to Web Technologies · Practical Term Project**
+**CSC 106 · Introduction to Web Technologies · Practical Term Project**
 **Fikayomi Shonuyi · BSc Software Engineering · Miva Open University**
 
 🔗 **Live site:** https://fikayo-lab.vercel.app/

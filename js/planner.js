@@ -77,10 +77,10 @@
   function sampleTasks() {
     const now = Date.now();
     return [
-      { id: createId(), title: 'Submit the COS 106 term project (site + GitHub link)', course: 'COS 106', due: dateFromToday(3), priority: 'high', done: false, createdAt: now },
-      { id: createId(), title: 'Revise Flexbox vs CSS Grid notes', course: 'COS 106', due: dateFromToday(1), priority: 'medium', done: false, createdAt: now - 1 },
+      { id: createId(), title: 'Submit the CSC 106 term project (site + GitHub link)', course: 'CSC 106', due: dateFromToday(3), priority: 'high', done: false, createdAt: now },
+      { id: createId(), title: 'Revise Flexbox vs CSS Grid notes', course: 'CSC 106', due: dateFromToday(1), priority: 'medium', done: false, createdAt: now - 1 },
       { id: createId(), title: 'Take new screenshots for my portfolio projects', course: 'Personal', due: dateFromToday(6), priority: 'medium', done: false, createdAt: now - 2 },
-      { id: createId(), title: 'Watch this week\'s COS 106 lecture recording', course: 'COS 106', due: dateFromToday(-1), priority: 'low', done: true, createdAt: now - 3 },
+      { id: createId(), title: 'Watch this week\'s CSC 106 lecture recording', course: 'CSC 106', due: dateFromToday(-1), priority: 'low', done: true, createdAt: now - 3 },
     ];
   }
 
