@@ -5,6 +5,9 @@ A responsive, multi-page personal portfolio and academic management website for 
 **COS 106 · Introduction to Web Technologies · Practical Term Project**
 **Fikayomi Shonuyi · BSc Software Engineering · Miva Open University**
 
+🔗 **Live site:** https://fikayo-lab.vercel.app/
+📁 **Repository:** https://github.com/Techflame-dev/Fikayo-Lab
+
 ---
 
 ## Pages
