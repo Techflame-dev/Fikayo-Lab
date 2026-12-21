@@ -1,0 +1,16 @@
+{
+  "name": "fikayomi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.9.0",
+    "nodemailer": "^10.6.10"
+  }
+}

@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWLI — Intelligent Learning Environment Case Study | FIKAYOMI.</title>
+  <meta name="description"
+    content="Deep dive into OWLI — a free cognitive-science learning environment built with Next.js 16, React 19, ts-fsrs spaced repetition, Night Sky mastery constellation, Study Circles, and a 43-table PostgreSQL + pgvector + RLS schema.">
+  <meta name="theme-color" content="#0e0e0c">
+  <meta property="og:title" content="OWLI — Side Quest Deep Dive · Fikayomi Shonuyi">
+  <meta property="og:description"
+    content="From huh? to oh. — Socratic AI tutoring, FSRS spaced repetition, JAMB/WAEC/NECO past questions, Night Sky memory map, and live Study Circles.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://fikayomi-shonuyi.vercel.app/assets/images/quests/owli/cover.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/quest-page.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('fikayomi-theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      window.addEventListener('load', function () { if (!window.FikPortfolio) root.classList.remove('js'); });
+    })();
+  </script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quest-page.js" defer></script>
+</head>
+
+<body class="qpage qpage--owli">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="FIKAYOMI. home">FIKAYOMI<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li style="--i:0"><a href="../index.html"><span class="nav-num">01</span>Home</a></li>
+          <li style="--i:1"><a href="../about.html"><span class="nav-num">02</span>About</a></li>
+          <li style="--i:2"><a href="../work.html"><span class="nav-num">03</span>Work</a></li>
+          <li style="--i:3"><a href="../side-quests.html" aria-current="page"><span class="nav-num">04</span>Side Quests</a></li>
+          <li style="--i:4"><a href="../contact.html"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <p class="nav-note">Backend &amp; Full-Stack Engineer · Lagos, Nigeria</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="qhero" aria-labelledby="quest-title">
+      <div class="container">
+        <div class="qhero__top">
+          <a class="qback" href="../side-quests.html">← All Side Quests</a>
+          <span class="status-pill status-pill--live" style="--pill-dot:#ff4f12"><i aria-hidden="true"></i>Working Preview + 43-Table Schema</span>
+        </div>
+
+        <div class="qhero__grid">
+          <div>
+            <p class="qhero__id"><i aria-hidden="true"></i>SQ—03 · Intelligent Learning Environment</p>
+            <h1 class="qhero__title" id="quest-title" data-split>OWLI</h1>
+            <p class="qhero__hook"><em>From huh? to oh.</em> Know what you actually know — free forever.</p>
+            <p class="qhero__sub">A cognitive-science learning environment that fights the illusion of competence.
+              OWLI explains ideas at four depth Lenses, closes every explanation with active recall, schedules reviews
+              via deterministic <strong>FSRS</strong>, maps memory as a <strong>Night Sky</strong>, and brings friends
+              together in Study Circles and arcade breaks.</p>
+          </div>
+
+          <nav class="jump-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#overview">Philosophy <span>01</span></a></li>
+              <li><a href="#architecture">Architecture <span>02</span></a></li>
+              <li><a href="#design">Visual System <span>03</span></a></li>
+              <li><a href="#screens">Every Screen <span>04</span></a></li>
+              <li><a href="#stack">Tech Stack <span>05</span></a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <dl class="qmeta">
+          <div>
+            <dt>Ownership</dt>
+            <dd>Product, Brand, Next.js App &amp; DB Architecture</dd>
+          </div>
+          <div>
+            <dt>Memory Engine</dt>
+            <dd>Deterministic FSRS + Bloom Calibration</dd>
+          </div>
+          <div>
+            <dt>Database Blueprint</dt>
+            <dd>43 Postgres Tables · pgvector · RLS</dd>
+          </div>
+          <div>
+            <dt>Captured Screens</dt>
+            <dd>12 Live Flows (Every Tab in the App)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ HERO COVER ============ -->
+    <section class="qcover-wrap" aria-label="OWLI cover showcase">
+      <div class="container">
+        <figure class="qcover" data-reveal>
+          <div class="qcover__stage">
+            <div class="qbrowser">
+              <div class="qbrowser__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="qbrowser__url">owli.study</span>
+              </div>
+              <img src="../assets/images/quests/owli/cover.jpg"
+                alt="OWLI landing page — From huh? to oh. with cursor-tracking owl mark" width="1400" height="760">
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01. PHILOSOPHY ============ -->
+    <section class="qblock" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(01) The philosophy &amp; problem</p>
+          <h2 class="qblock__title" id="overview-title">AI made answers free, not understanding.</h2>
+        </div>
+
+        <div class="qstory-grid">
+          <p class="qbig" data-reveal>Reading a clean AI explanation feels effortless — right up until exam morning
+            when the page is blank and your recall evaporates.</p>
+          <div class="qprose" data-reveal>
+            <p>Cognitive psychologists call this the <strong>illusion of competence</strong>. Passive re-reading and
+              one-way AI chat trick students into thinking recognition equals retention. <strong>OWLI</strong> flips the
+              entire workflow around five evidence-backed stages: <em>Ingest → Explain → Practise → Retain → Master</em>.</p>
+            <p>Every concept you study lives in a unified <strong>Learner Model</strong> backed by
+              <code>ts-fsrs</code> (Free Spaced Repetition Scheduler) and confidence calibration. Instead of hiding your
+              progress in dull spreadsheets, OWLI renders every concept as a star in your personal <strong>Night
+                Sky</strong>: solid memories shine bright, fading ones dim to signal orange so you relight them right
+              before forgetting.</p>
+            <p>And because nobody wants to grind alone at 11pm, OWLI ships with real-time <strong>Study Circles</strong>,
+              <code>@handle</code> DMs, shared focus timers, real Nigerian <strong>JAMB / WAEC / NECO</strong> past
+              questions via ALOC, and guilt-free break games including an unbeatable minimax <strong>Tic-Tac-Hoot</strong>.</p>
+          </div>
+        </div>
+
+        <ol class="qpillars">
+          <li data-reveal>
+            <span class="qpillars__num">01 · Socratic Depth</span>
+            <h3>Four Lenses, always asks back</h3>
+            <p>Toggle explanations across <em>Simple</em>, <em>Standard</em>, <em>Deep</em>, and <em>Expert</em> — then
+              immediately verify understanding with active recall instead of passive scrolling.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.08s">
+            <span class="qpillars__num">02 · Visible Memory</span>
+            <h3>Your Night Sky of recall</h3>
+            <p>Every star's brightness reflects real FSRS predicted recall probability (e.g. 65% fading Citrate
+              formation) alongside calibration accuracy when you claim certainty.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.16s">
+            <span class="qpillars__num">03 · Social &amp; Free</span>
+            <h3>Built for real students</h3>
+            <p>Zero paywalls on core studying, built-in JAMB/WAEC/NECO question banks, invite-code Study Circles, live
+              Quiz Duels, and rest-day-friendly study streaks.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02. ARCHITECTURE ============ -->
+    <section class="qblock" id="architecture" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(02) System architecture</p>
+          <h2 class="qblock__title" id="arch-title">Local-first Next.js 16 app paired with a 43-table RLS blueprint.</h2>
+        </div>
+
+        <ul class="qarch-grid">
+          <li class="qarch-card" data-reveal>
+            <span class="qarch-card__tag">apps/web · Next.js 16 + React 19</span>
+            <h3>Unified Learner Engine &amp; Floating Dock</h3>
+            <p>Built on Next.js 16 (Turbopack), React 19, Tailwind CSS 4, Motion, and Zustand. Deterministic
+              <code>ts-fsrs</code> scheduling, Bloom-level mastery, confidence calibration, Tonight's adaptive session
+              builder, and five arcade/revision games run smoothly right in the browser.</p>
+            <span class="qarch-card__code">Next.js 16 · ts-fsrs · Zustand · Motion · Minimax AI</span>
+          </li>
+
+          <li class="qarch-card" data-reveal style="--reveal-delay:.06s">
+            <span class="qarch-card__tag">packages/db · PostgreSQL 16 + pgvector + RLS</span>
+            <h3>43-Table Multi-Tenant Relational Schema</h3>
+            <p>Strict Drizzle ORM production data model with <strong>1536-dim <code>pgvector</code> embeddings</strong>
+              plus Postgres <code>tsvector</code> hybrid search across documents, chunks, concepts, flashcards, quiz
+              attempts, plans, and organisations — every learner table protected by per-transaction <strong>Row-Level
+                Security</strong> keyed on <code>current_setting('app.user_id')</code>.</p>
+            <span class="qarch-card__code">Drizzle ORM · PostgreSQL 16 · pgvector · SET LOCAL RLS</span>
+          </li>
+
+          <li class="qarch-card" data-reveal style="--reveal-delay:.12s">
+            <span class="qarch-card__tag">apps/web/src/app/api · Real-Time &amp; Content</span>
+            <h3>Live Content Integrations &amp; SSE Streams</h3>
+            <p>API route layer serving live <strong>JAMB / WAEC / NECO</strong> past questions (ALOC API), Wikipedia
+              reading mode, Open Trivia DB, optional Anthropic Claude live tutoring, and Server-Sent Events
+              (<code>/api/circles/[id]/stream</code>) for real-time Study Circles, DMs, and Quiz Duels on LAN or cloud.</p>
+            <span class="qarch-card__code">ALOC API · Wikipedia · OpenTDB · Anthropic · SSE Streams</span>
+          </li>
+
+          <li class="qarch-card" data-reveal style="--reveal-delay:.18s">
+            <span class="qarch-card__tag">docs/ · BLUEPRINT &amp; ARCHITECTURE</span>
+            <h3>Documented From Brand Voice to Security</h3>
+            <p>Backed by complete product, AI pipeline, and security engineering specs covering chunking/embedding
+              pipelines, prompt guardrails, ownership denormalisation for zero-join RLS authorisation, and Paystack /
+              Stripe institutional billing models.</p>
+            <span class="qarch-card__code">System Design · RAG Pipeline · Multi-Tenant Security</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03. VISUAL SYSTEM ============ -->
+    <section class="qblock" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(03) Visual language · “Bone, Ink &amp; Signal”</p>
+          <h2 class="qblock__title" id="design-title">Warm editorial paper, jet ink, and one loud colour OWLI owns.</h2>
+        </div>
+
+        <div class="qdesign-grid">
+          <ul class="qswatches" data-reveal>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#F1EDE4"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Warm Bone</span>
+                <span class="qswatch__hex">#F1EDE4</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#0E0E0E"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Jet Ink</span>
+                <span class="qswatch__hex">#0E0E0E</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#FF4F12"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Signal Orange</span>
+                <span class="qswatch__hex">#FF4F12</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#0B7F48"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Good Recall</span>
+                <span class="qswatch__hex">#0B7F48</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#625E56"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Graphite (AA)</span>
+                <span class="qswatch__hex">#625E56</span>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="qprimitives" data-reveal>
+            <li>
+              <strong>Archivo + Instrument Serif</strong>
+              <span>Wide brutalist Archivo headlines paired with warm italic Instrument Serif counter-voices (<em>“4
+                  stars are fading.”</em>, <em>“It'll ask back.”</em>).</span>
+            </li>
+            <li>
+              <strong>The Gaze Owl Mark</strong>
+              <span>An expressive geometric owl whose pupils track your cursor across landing, signup, onboarding, and
+                the floating centre dock button.</span>
+            </li>
+            <li>
+              <strong>Draggable Stickers &amp; Hairlines</strong>
+              <span>Playful movable pill stickers (<em>FREE FOREVER</em>, <em>NO CRAMMING</em>) balanced by disciplined
+                1px editorial grid hairlines.</span>
+            </li>
+            <li>
+              <strong>Owls Rest Too</strong>
+              <span>Anti-burnout streak mechanics built right into the UI: one rest day every week never breaks your
+                study streak.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04. EVERY SCREEN ============ -->
+    <section class="qblock" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(04) Every screen · Click any screen to zoom</p>
+          <h2 class="qblock__title" id="screens-title">From waking up OWLI to lighting every star.</h2>
+        </div>
+
+        <!-- Flow A: Landing, Auth & Onboarding -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">A · Landing, Split-Orange Sign Up &amp; Sky Onboarding</h3>
+            <p class="qflow__note">First impressions with draggable stickers, a cursor-tracking owl, and a 5-question
+              setup flow that calibrates OWLI's difficulty level and study schedule.</p>
+          </div>
+
+          <div class="qbrowsers">
+            <figure class="qshot qshot--browser" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study</span></div>
+                  <img src="../assets/images/quests/owli/cover.jpg" alt="OWLI landing hero — From huh? to oh." loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/cover.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study"
+                  data-lightbox-title="01 · Landing Hero — From huh? to oh."
+                  data-lightbox-desc="Bone, Ink &amp; Signal editorial poster with draggable stickers, Gaze owl mark, and instant zero-account Try the demo launch."
+                  aria-label="Inspect OWLI Landing"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">01 / 12</span><span>Web · Landing</span></div>
+                <h4>Landing — From huh? to oh.</h4>
+                <p>Editorial poster typography, draggable stickers, and one-click guest demo with 3 weeks of study data.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal style="--reveal-delay:.06s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/signup</span></div>
+                  <img src="../assets/images/quests/owli/signup.jpg" alt="OWLI split signal-orange Sign Up — Wake up OWLI." loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/signup.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/signup"
+                  data-lightbox-title="02 · Sign Up — Wake up OWLI."
+                  data-lightbox-desc="50/50 split signal-orange brand panel with the awake owl mascot beside a calm, frictionless account creation form."
+                  aria-label="Inspect OWLI Sign Up"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">02 / 12</span><span>Web · Auth</span></div>
+                <h4>Split Signal-Orange Sign Up</h4>
+                <p><em>“Study with someone who's always awake.”</em> Local-first account creation with Gaze owl.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/welcome</span></div>
+                  <img src="../assets/images/quests/owli/onboarding.jpg" alt="OWLI onboarding welcome — Let's set up your sky" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/onboarding.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/welcome"
+                  data-lightbox-title="03 · Onboarding Step 1 — Let’s set up your sky."
+                  data-lightbox-desc="Warm personal intro with 6-bar top progress indicator introducing five quick questions to tailor explanation depth and exam schedules."
+                  aria-label="Inspect OWLI Onboarding Step 1"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">03 / 12</span><span>Web · Onboarding</span></div>
+                <h4>Onboarding Welcome — Set Up Your Sky</h4>
+                <p>One-minute guided setup so OWLI adapts explanations to your education level and exam dates.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal style="--reveal-delay:.06s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/welcome</span></div>
+                  <img src="../assets/images/quests/owli/onboarding-2.jpg" alt="OWLI onboarding question 1 — What brings you to OWLI?" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/onboarding-2.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/welcome"
+                  data-lightbox-title="04 · Onboarding Question 01/05 — What brings you to OWLI?"
+                  data-lightbox-desc="Keyboard-indexed goal picker (Pass an upcoming exam, Keep up with courses, Master deeply, Learn something new) feeding directly into the study planner."
+                  aria-label="Inspect OWLI Onboarding Step 2"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">04 / 12</span><span>Web · Onboarding</span></div>
+                <h4>Onboarding Goal Setup (01 / 05)</h4>
+                <p>Captures intent — exam countdown planning vs. deep mastery — to shape Tonight's adaptive queue.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Flow B: Core Study Loop & Night Sky -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">B · The Active Study Loop &amp; Night Sky Constellation</h3>
+            <p class="qflow__note">Daily sessions, Socratic AI explanations, FSRS flashcard decks, real Nigerian past
+              questions, and the live Night Sky memory map.</p>
+          </div>
+
+          <div class="qbrowsers" data-owli-core-grid>
+            <figure class="qshot qshot--browser" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/tonight</span></div>
+                  <img src="../assets/images/quests/owli/tonight.jpg" alt="OWLI Tonight dashboard — 4 stars are fading" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/tonight.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/tonight"
+                  data-lightbox-title="05 · Tonight’s Session — 4 stars are fading."
+                  data-lightbox-desc="Adaptive 17-minute 5-step study queue surfacing fading FSRS cards before exams, paired with a rest-day-safe 9-day streak card and floating owl dock."
+                  aria-label="Inspect OWLI Tonight"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">05 / 12</span><span>App · Daily Queue</span></div>
+                <h4>Tonight’s Adaptive Session</h4>
+                <p>Tells you exactly what's fading and builds a focused 17-minute session alongside a forgiving streak tracker.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal style="--reveal-delay:.06s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/library</span></div>
+                  <img src="../assets/images/quests/owli/library.jpg" alt="OWLI Course Library — BCH 201, ECO 101, MTH 102 and documents" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/library.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/library"
+                  data-lightbox-title="06 · Course Library — Spaces, Handouts &amp; Exam Countdowns"
+                  data-lightbox-desc="Colour-coded course spaces (BCH 201, ECO 101, MTH 102) showing lit-star ratios, exam countdowns, and document section reading progress."
+                  aria-label="Inspect OWLI Library"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">06 / 12</span><span>App · Library</span></div>
+                <h4>Course Library &amp; Handouts</h4>
+                <p>Course spaces tracking lit stars, exam countdowns, and multi-section lecture handouts &amp; reading progress.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/tutor</span></div>
+                  <img src="../assets/images/quests/owli/tutor.jpg" alt="OWLI Socratic AI Tutor — Ask OWLI anything, it'll ask back" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/tutor.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/tutor"
+                  data-lightbox-title="07 · Socratic AI Tutor — Ask OWLI anything. It’ll ask back."
+                  data-lightbox-desc="Depth Lens switcher (Simple, Standard, Deep, Expert), saved concept threads, and Socratic follow-up checks so you verify real comprehension."
+                  aria-label="Inspect OWLI AI Tutor"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">07 / 12</span><span>App · AI Tutor</span></div>
+                <h4>Socratic AI Tutor &amp; 4 Depth Lenses</h4>
+                <p>Switch instantly between Simple, Standard, Deep, and Expert lenses — every reply checks your recall.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal style="--reveal-delay:.06s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/practise</span></div>
+                  <img src="../assets/images/quests/owli/practise.jpg" alt="OWLI Practise — FSRS cards and JAMB WAEC NECO past questions" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/practise.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/practise"
+                  data-lightbox-title="08 · Practise — Pull it out. Keep it in."
+                  data-lightbox-desc="Interleaved FSRS due-card queue (10 cards due now), direct entry to real JAMB, WAEC &amp; NECO past questions via ALOC, and course decks with recall meters."
+                  aria-label="Inspect OWLI Practise"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">08 / 12</span><span>App · Active Recall</span></div>
+                <h4>FSRS Practise &amp; Exam Question Bank</h4>
+                <p>Interleaved FSRS flashcard decks paired with real JAMB, WAEC, and NECO past questions + trivia.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser qshot--wide" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/sky</span></div>
+                  <img src="../assets/images/quests/owli/sky-app.jpg" alt="OWLI Interactive Night Sky Constellation — 14 of 22 stars lit" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/sky-app.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/sky"
+                  data-lightbox-title="09 · The Night Sky — Interactive Predicted Recall Constellation"
+                  data-lightbox-desc="Interactive star map where every concept star glows or fades according to live FSRS recall probability, with a concept inspector for relighting or asking the tutor."
+                  aria-label="Inspect OWLI Night Sky"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">09 / 12</span><span>App · Mastery Map</span></div>
+                <h4>The Night Sky Constellation</h4>
+                <p>14 lit stars, 84% average recall, calibration stats, and click-to-inspect concept nodes with one-tap Relight.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Flow C: Social & Play -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">C · Study Circles, @handle Chats &amp; OWLI Play</h3>
+            <p class="qflow__note">Because studying sticks better with friends — real-time Study Circles, invite codes,
+              shared timers, and quick brain breaks.</p>
+          </div>
+
+          <div class="qbrowsers">
+            <figure class="qshot qshot--browser" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/circles</span></div>
+                  <img src="../assets/images/quests/owli/circles.jpg" alt="OWLI Study Circles — Study alone? Not anymore." loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/circles.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/circles"
+                  data-lightbox-title="10 · Study Circles &amp; @handle Chats"
+                  data-lightbox-desc="Real-time course circles with invite codes, @handle direct messages, shared Pomodoro sessions, and instant multiplayer Quiz Duels."
+                  aria-label="Inspect OWLI Study Circles"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">10 / 12</span><span>App · Social</span></div>
+                <h4>Study Circles &amp; @handle DMs</h4>
+                <p>Create private course circles, join by code, message friends by @handle, and study together live.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser" data-reveal style="--reveal-delay:.06s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/play</span></div>
+                  <img src="../assets/images/quests/owli/play.jpg" alt="OWLI Play Arcade — Take a break. You've earned it." loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/play.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/play"
+                  data-lightbox-title="11 · OWLI Play — Take a break. You’ve earned it."
+                  data-lightbox-desc="Built-in micro-arcade with Moth Catch, Don't Blink reflexes, Tic-Tac-Hoot (with unbeatable minimax owl), Blitz, and Concept Match."
+                  aria-label="Inspect OWLI Play Arcade"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">11 / 12</span><span>App · Arcade</span></div>
+                <h4>OWLI Play Arcade</h4>
+                <p>Moth Catch, Don't Blink, and unbeatable minimax Tic-Tac-Hoot — solo or head-to-head with friends.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot qshot--browser qshot--wide" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">owli.study/me</span></div>
+                  <img src="../assets/images/quests/owli/me.jpg" alt="OWLI Learner Profile and Teaching Preferences" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/owli/me.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="owli.study/me"
+                  data-lightbox-title="12 · Learner Profile &amp; Teaching Calibration"
+                  data-lightbox-desc="Configure your @handle for Study Circles DMs, default explanation lens (Simple to Expert), daily session length slider (25 min), and new cards per day cap."
+                  aria-label="Inspect OWLI Profile"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">12 / 12</span><span>App · Preferences</span></div>
+                <h4>Learner Profile &amp; Teaching Controls</h4>
+                <p>Tune your @handle, default depth Lens, daily session duration slider, and FSRS daily new-card pace.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05. STACK ============ -->
+    <section class="qblock" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(05) Full technology stack</p>
+          <h2 class="qblock__title" id="stack-title">Modern React frontend, production Postgres + pgvector blueprint.</h2>
+        </div>
+
+        <ul class="tag-list" data-reveal>
+          <li>Next.js 16 (Turbopack)</li>
+          <li>React 19</li>
+          <li>TypeScript</li>
+          <li>Tailwind CSS 4</li>
+          <li>Motion</li>
+          <li>ts-fsrs (Spaced Repetition)</li>
+          <li>Zustand</li>
+          <li>Drizzle ORM</li>
+          <li>PostgreSQL 16</li>
+          <li>pgvector (1536-dim)</li>
+          <li>Row-Level Security (RLS)</li>
+          <li>SSE Real-Time</li>
+          <li>ALOC Exam API</li>
+          <li>Anthropic Claude SDK</li>
+        </ul>
+
+        <div class="bio-actions" style="margin-top:2rem" data-reveal>
+          <a class="btn btn-primary btn-sm" href="../contact.html?topic=About%20OWLI">Talk to me about OWLI →</a>
+          <a class="btn btn-sm" href="../side-quests.html">← Back to all Side Quests</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT SIDE QUEST ============ -->
+    <section class="qnext-section" aria-label="Next side quest">
+      <div class="container">
+        <a class="qnext" href="movo.html" style="--next-bg:#16c784; --next-fg:#0a0a0a" data-cursor="Next quest">
+          <span class="qnext__eyebrow">Next Side Quest · SQ—01</span>
+          <span class="qnext__arrow" aria-hidden="true">→</span>
+          <strong class="qnext__title">Movo</strong>
+          <p class="qnext__sub">Money that moves — 4-app Nigerian multi-currency fintech &amp; compliance console.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox -->
+    <dialog class="qlightbox" id="quest-lightbox" aria-label="Screen viewer">
+      <button class="icon-btn dialog-close" type="button" aria-label="Close viewer">✕</button>
+      <div class="qlightbox__inner">
+        <div class="qlightbox__stage" data-kind="web" data-lb-stage>
+          <div class="stage-device">
+            <div class="stage-chrome" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span data-lb-url>owli.study</span>
+            </div>
+            <img src="../assets/images/quests/owli/cover.jpg" alt="" data-lb-img>
+          </div>
+          <button class="stage-nav stage-nav--prev" type="button" data-lb-prev aria-label="Previous screen">‹</button>
+          <button class="stage-nav stage-nav--next" type="button" data-lb-next aria-label="Next screen">›</button>
+        </div>
+        <div class="qlightbox__bar">
+          <div class="qlightbox__info">
+            <span class="qlightbox__title" data-lb-title>Screen</span>
+            <span class="qlightbox__desc" data-lb-desc></span>
+          </div>
+          <div class="qlightbox__meta">
+            <span data-lb-count>1 / 12</span>
+            <span class="dialog-kind-pill" data-lb-kind>Desktop · ← / →</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow">(Next) Working on AI, EdTech, or learning tools?</p>
+        <a class="footer-big" href="../contact.html">Let's build <span class="arrow-circle"
+            aria-hidden="true">→</span><br>something</a>
+      </div>
+
+      <div class="footer-quick">
+        <button class="quick-btn" type="button" data-copy-email="fikayomishonuyi@gmail.com" data-cursor="Copy">
+          <span class="quick-btn__k" data-copy-label>Copy email</span>
+          <span class="quick-btn__v">fikayomishonuyi@gmail.com</span>
+          <span class="quick-btn__i" data-copy-icon aria-hidden="true">⧉</span>
+        </button>
+        <a class="quick-btn quick-btn--cv" href="../assets/cv/Fikayomi-Shonuyi-CV.pdf" download data-cursor="Grab CV">
+          <span class="quick-btn__k">Résumé · PDF</span>
+          <span class="quick-btn__v">Download CV</span>
+          <span class="quick-btn__i" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-label">Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../work.html">Work</a></li>
+            <li><a href="../side-quests.html">Side Quests</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Techflame-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/fikayomishonuyi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/FikayomiDev" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+            <li><a href="https://www.instagram.com/fikayomi.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Lagos, Nigeria</h2>
+          <p class="footer-clock" data-clock>--:--:-- WAT</p>
+          <p class="footer-small">West Africa Time · UTC+1</p>
+        </div>
+        <div class="footer-top">
+          <button class="btn btn-sm to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Fikayomi Shonuyi.</p>
+        <p>Built with intention · NG → World</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chowza — Lagos Food Delivery Case Study | FIKAYOMI.</title>
+  <meta name="description"
+    content="Deep dive into Chowza — a 3-sided Nigerian food delivery app built with React Native, Expo, TypeScript, and the original Lagos-inspired Danfo design system across Customer, Kitchen, and Rider flows.">
+  <meta name="theme-color" content="#0e0e0c">
+  <meta property="og:title" content="Chowza — Side Quest Deep Dive · Fikayomi Shonuyi">
+  <meta property="og:description"
+    content="Even lazy man go chop — 3-stop Danfo bus onboarding, Customer/Kitchen/Rider flows, torn receipt carts, and live illustrated rider tracking.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://fikayomi-shonuyi.vercel.app/assets/images/quests/chowza/cover.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/quest-page.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('fikayomi-theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      window.addEventListener('load', function () { if (!window.FikPortfolio) root.classList.remove('js'); });
+    })();
+  </script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quest-page.js" defer></script>
+</head>
+
+<body class="qpage qpage--chowza">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="FIKAYOMI. home">FIKAYOMI<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li style="--i:0"><a href="../index.html"><span class="nav-num">01</span>Home</a></li>
+          <li style="--i:1"><a href="../about.html"><span class="nav-num">02</span>About</a></li>
+          <li style="--i:2"><a href="../work.html"><span class="nav-num">03</span>Work</a></li>
+          <li style="--i:3"><a href="../side-quests.html" aria-current="page"><span class="nav-num">04</span>Side Quests</a></li>
+          <li style="--i:4"><a href="../contact.html"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <p class="nav-note">Backend &amp; Full-Stack Engineer · Lagos, Nigeria</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="qhero" aria-labelledby="quest-title">
+      <div class="container">
+        <div class="qhero__top">
+          <a class="qback" href="../side-quests.html">← All Side Quests</a>
+          <span class="status-pill status-pill--live" style="--pill-dot:#ffc60a"><i aria-hidden="true"></i>End-to-End Runnable Demo</span>
+        </div>
+
+        <div class="qhero__grid">
+          <div>
+            <p class="qhero__id"><i aria-hidden="true"></i>SQ—02 · Lagos Food Delivery &amp; Marketplace</p>
+            <h1 class="qhero__title" id="quest-title" data-split>Chowza</h1>
+            <p class="qhero__hook"><em>Even lazy man go chop.</em> Hot Nigerian food, wrapped in Lagos street culture.</p>
+            <p class="qhero__sub">A three-sided food delivery experience built with Expo, React Native, and TypeScript
+              — driven by an original design language called <strong>“Danfo”</strong> that celebrates yellow Lagos buses,
+              hand-painted signboards, market starbursts, and torn paper receipts.</p>
+          </div>
+
+          <nav class="jump-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#overview">The Story <span>01</span></a></li>
+              <li><a href="#architecture">Architecture <span>02</span></a></li>
+              <li><a href="#design">Danfo System <span>03</span></a></li>
+              <li><a href="#screens">Every Screen <span>04</span></a></li>
+              <li><a href="#stack">Tech Stack <span>05</span></a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <dl class="qmeta">
+          <div>
+            <dt>Ownership</dt>
+            <dd>Brand, “Danfo” UI Kit, Mobile App &amp; Site</dd>
+          </div>
+          <div>
+            <dt>Marketplace Sides</dt>
+            <dd>Customer · Kitchen · Dispatch Rider</dd>
+          </div>
+          <div>
+            <dt>Custom Primitives</dt>
+            <dd>14 Hand-Crafted SVG &amp; UI Components</dd>
+          </div>
+          <div>
+            <dt>Captured Screens</dt>
+            <dd>11 Live Flows (Web · Onboarding · 3 Roles)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ HERO COVER ============ -->
+    <section class="qcover-wrap" aria-label="Chowza Danfo bus cover showcase">
+      <div class="container">
+        <figure class="qcover" data-reveal>
+          <div class="qcover__stage">
+            <div class="qbrowser">
+              <div class="qbrowser__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="qbrowser__url">chowza.ng</span>
+              </div>
+              <img src="../assets/images/quests/chowza/cover.jpg"
+                alt="Chowza marketing website styled as a yellow Lagos Danfo bus" width="1400" height="760">
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01. OVERVIEW ============ -->
+    <section class="qblock" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(01) The story &amp; voice</p>
+          <h2 class="qblock__title" id="overview-title">Food delivery that actually feels like Lagos.</h2>
+        </div>
+
+        <div class="qstory-grid">
+          <p class="qbig" data-reveal>Most delivery apps in Africa look like sterile Silicon Valley clones — white cards,
+            generic green buttons, and zero warmth.</p>
+          <div class="qprose" data-reveal>
+            <p><strong>Chowza</strong> asks a different question: what if a food app felt as unmistakable, bold, and
+              alive as buying hot smoky Jollof or late-night Suya in Lagos — without sacrificing a millimetre of UX
+              clarity?</p>
+            <p>Every headline speaks warm Pidgin (<em>“Wetin you wan chop?”</em>, <em>“E go reach you hot”</em>,
+              <em>“Rider dey come”</em>), while the subcopy underneath explains everything in plain English so anyone
+              can navigate effortlessly. Even the onboarding isn't a throwaway carousel: it's a single continuous
+              scroll-driven <strong>Danfo bus ride</strong> where the food you tap literally loads onto the bus roof and
+              reorders your Home screen cravings.</p>
+            <p>Underneath the personality sits serious React Native engineering: three complete role stacks
+              (<strong>Customer</strong>, <strong>Kitchen/Seller</strong>, and <strong>Dispatch Rider</strong>) sharing
+              typed models, persistent storage, GPS address resolution, and a clean async service layer ready to plug
+              into a live API.</p>
+          </div>
+        </div>
+
+        <ol class="qpillars">
+          <li data-reveal>
+            <span class="qpillars__num">01 · Interactive Intro</span>
+            <h3>One continuous Danfo ride</h3>
+            <p>A single animated scroll value shifts the sky from Lagos noon to pepper-red rush hour to night, spins the
+              wheels, floats steam off roof cargo, and persists chosen cravings.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.08s">
+            <span class="qpillars__num">02 · Three Sides, One App</span>
+            <h3>Customer, Kitchen &amp; Rider</h3>
+            <p>A 3-ticket <em>“Who you be?”</em> role switcher lets you test Customer ordering (<em>I wan chop</em>),
+              Kitchen menu &amp; order ops (<em>I dey cook</em>), and Rider dispatch (<em>I be rider</em>).</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.16s">
+            <span class="qpillars__num">03 · Tactile Craft</span>
+            <h3>Receipts you can almost tear</h3>
+            <p>Hard-shadow <code>Slab</code> buttons that physically press down, zig-zag <code>TicketEdge</code> paper
+              receipts, market deal <code>Starburst</code> badges, and illustrated rider tracking.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02. ARCHITECTURE ============ -->
+    <section class="qblock" id="architecture" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(02) System architecture</p>
+          <h2 class="qblock__title" id="arch-title">Three navigators, four persisted stores, zero shortcuts.</h2>
+        </div>
+
+        <ul class="qarch-grid">
+          <li class="qarch-card" data-reveal>
+            <span class="qarch-card__tag">src/navigation · 3 Role Stacks</span>
+            <h3>Customer, Seller &amp; Rider Navigation</h3>
+            <p><code>RootNavigator</code> orchestrates Splash, Onboarding, Auth, Location Access, and automatically
+              routes signed-in users into <code>MainTabNavigator</code> (Customer), <code>SellerTabNavigator</code>
+              (Kitchen dashboard, live orders, dish form), or <code>RiderTabNavigator</code> (active delivery &amp;
+              earnings).</p>
+            <span class="qarch-card__code">React Navigation 6 · Typed RootStackParamList · Live Role Switching</span>
+          </li>
+
+          <li class="qarch-card" data-reveal style="--reveal-delay:.06s">
+            <span class="qarch-card__tag">src/store · Context + AsyncStorage</span>
+            <h3>Restart-Safe Local Persistence</h3>
+            <p>Four focused providers persist state cleanly across restarts: <code>AuthContext</code> (2-step signup &amp;
+              session), single-restaurant <code>CartContext</code> (with cross-kitchen confirm sheet),
+              <code>FavoritesContext</code>, and <code>LocationContext</code> wrapping <code>expo-location</code> GPS +
+              manual address entry.</p>
+            <span class="qarch-card__code">AsyncStorage · expo-location · useCravings Personalisation</span>
+          </li>
+
+          <li class="qarch-card" data-reveal style="--reveal-delay:.12s">
+            <span class="qarch-card__tag">src/services · Swappable API Layer</span>
+            <h3>Async Domain Services &amp; Error Boundaries</h3>
+            <p>Every screen talks to typed async services (<code>restaurantService</code>, <code>orderService</code>,
+              <code>authService</code>) simulating realistic network latency, loading skeletons, retry states
+              (<code>ScreenState</code>), and an app-wide <code>ErrorBoundary</code> — ready to switch to
+              <code>EXPO_PUBLIC_API_URL</code> with zero UI rewrites.</p>
+            <span class="qarch-card__code">TypeScript Strict Models · Retry Recovery · Offline Resilience</span>
+          </li>
+
+          <li class="qarch-card" data-reveal style="--reveal-delay:.18s">
+            <span class="qarch-card__tag">website/ · Zero-Dependency Launch Site</span>
+            <h3>The Interactive Danfo Marketing Site</h3>
+            <p>Built in pure HTML, CSS, and JavaScript with no build step — the hero itself is an interactive yellow
+              Lagos Danfo bus with food dishes peeking out of every window, sharing the exact palette and typography of
+              the mobile app.</p>
+            <span class="qarch-card__code">Vanilla HTML5 · CSS3 · Zero-Framework Performance</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03. DANFO DESIGN SYSTEM ============ -->
+    <section class="qblock" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(03) Design language · “Danfo”</p>
+          <h2 class="qblock__title" id="design-title">Lagos streets distilled into reusable UI primitives.</h2>
+        </div>
+
+        <div class="qdesign-grid">
+          <ul class="qswatches" data-reveal>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#FFC60A"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Danfo Yellow</span>
+                <span class="qswatch__hex">#FFC60A</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#15120D"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Warm Ink</span>
+                <span class="qswatch__hex">#15120D</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#D62F12"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Scotch Bonnet</span>
+                <span class="qswatch__hex">#D62F12</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#0B7A45"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Ugu Leaf</span>
+                <span class="qswatch__hex">#0B7A45</span>
+              </div>
+            </li>
+            <li class="qswatch">
+              <div class="qswatch__chip" style="--sw:#FFF9EA"></div>
+              <div class="qswatch__info">
+                <span class="qswatch__name">Receipt Paper</span>
+                <span class="qswatch__hex">#FFF9EA</span>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="qprimitives" data-reveal>
+            <li>
+              <strong>Anton + Bricolage + Space Mono</strong>
+              <span>Anton poster headlines, Bricolage Grotesque for crisp ₦ prices (avoiding Space Mono's hash-like ₦),
+                and Space Mono for order receipts.</span>
+            </li>
+            <li>
+              <strong>Slab &amp; Button</strong>
+              <span>Raised neo-brutalist cards with hard warm-ink offset shadows that physically depress on press with
+                haptic feedback.</span>
+            </li>
+            <li>
+              <strong>DanfoBus &amp; WheelPlate</strong>
+              <span>Custom SVG bus mascot whose wheels rotate with scroll position, and a brand logo whose “O” is a
+                danfo wheel cradling a plate of Jollof.</span>
+            </li>
+            <li>
+              <strong>TicketEdge &amp; RoadProgress</strong>
+              <span>Procedural zig-zag torn paper edges for the cart receipt and an illustrated dispatch rider advancing
+                along road checkpoints.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04. EVERY SCREEN ============ -->
+    <section class="qblock" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(04) Every screen · Click any screen to zoom</p>
+          <h2 class="qblock__title" id="screens-title">From Danfo bus boarding to doorstep tracking.</h2>
+        </div>
+
+        <!-- Flow A: Danfo Onboarding Ride -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">A · The 3-Stop Interactive Danfo Onboarding Ride</h3>
+            <p class="qflow__note">Tapping dishes at Stop 1 physically loads them onto the Danfo roof, sends steam off
+              them at Stop 2, and customises the customer's Home cravings feed.</p>
+          </div>
+
+          <div class="qphones">
+            <figure class="qshot" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/onboard-1.jpg"
+                    alt="Chowza onboarding stop 1 — Wetin you wan chop with Jollof, Suya and Zobo loaded on the Danfo roof"
+                    loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/onboard-1.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="01 · Stop 1 of 3 — Wetin you wan chop?"
+                  data-lightbox-desc="Tap food stickers (Jollof, Suya, Egusi, Puff Puff, Burger, Zobo) to bounce them directly onto the Danfo bus roof rack."
+                  aria-label="Inspect Onboarding Stop 1"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">01 / 11</span><span>Mobile · Onboarding</span></div>
+                <h4>Stop 1/3 — Load the Danfo Bus</h4>
+                <p>Interactive craving picker — Jollof, Suya, and Zobo sit stacked on the roof as you tap them.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.08s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/onboard-2.jpg"
+                    alt="Chowza onboarding stop 2 — E go reach you hot with dispatch rider and steaming Danfo"
+                    loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/onboard-2.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="02 · Stop 2 of 3 — E go reach you hot."
+                  data-lightbox-desc="Sky shifts to scotch-bonnet red with rotating sun rays, speed lines, rising food steam, a STILL HOT! market starburst, and an animated dispatch rider."
+                  aria-label="Inspect Onboarding Stop 2"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">02 / 11</span><span>Mobile · Onboarding</span></div>
+                <h4>Stop 2/3 — E go reach you hot</h4>
+                <p>No go-slow dispatch rider speeds ahead while your chosen food steams on the Danfo roof.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.16s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/onboard-3.jpg"
+                    alt="Chowza onboarding stop 3 — Even lazy man go chop nighttime Lagos scene" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/onboard-3.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="03 · Stop 3 of 3 — Even lazy man go chop."
+                  data-lightbox-desc="Lagos night skyline with crescent moon, sleeping house Z-z-z animation, Card/Transfer/USSD/Cash stickers, and OYA, ENTER BUS CTA."
+                  aria-label="Inspect Onboarding Stop 3"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">03 / 11</span><span>Mobile · Onboarding</span></div>
+                <h4>Stop 3/3 — Even lazy man go chop</h4>
+                <p>Nighttime Lagos skyline with Card, Transfer, USSD, and Cash payment stickers right at the door.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Flow B: Customer Ordering & Tracking -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">B · Customer Ordering, Torn Receipt Cart &amp; Live Tracking</h3>
+            <p class="qflow__note">The full hungry-to-fed customer loop — personalised cravings, kitchen menus, a paper
+              receipt cart, and animated rider tracking.</p>
+          </div>
+
+          <div class="qphones" data-chowza-app-grid>
+            <figure class="qshot" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/home.jpg"
+                    alt="Chowza Customer Home screen — Wetin you wan chop?" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/home.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="04 · Customer Home — Wetin you wan chop?"
+                  data-lightbox-desc="Receipt-paper feed with GPS address pill, craving chips reordered from onboarding, Hot right now rail, and local Lagos kitchens."
+                  aria-label="Inspect Customer Home"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">04 / 11</span><span>Mobile · Customer</span></div>
+                <h4>Customer Home Feed</h4>
+                <p>Personalised category chips, GPS location selector, and bold signboard cards for nearby kitchens.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.06s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/menu.jpg"
+                    alt="Chowza Restaurant Menu and dish details screen" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/menu.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="05 · Restaurant View &amp; Dish Details"
+                  data-lightbox-desc="Kitchen storefront with ratings, prep time, full menu items, favourite toggle, and tactile Slab add-to-cart actions."
+                  aria-label="Inspect Restaurant Menu"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">05 / 11</span><span>Mobile · Kitchen Menu</span></div>
+                <h4>Restaurant &amp; Dish Details</h4>
+                <p>Vibrant dish photography, clear ₦ pricing in Bricolage Grotesque, and instant cart updates.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.12s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/cart.jpg"
+                    alt="Chowza torn-edge paper receipt cart screen" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/cart.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="06 · Torn-Edge Paper Receipt Cart"
+                  data-lightbox-desc="Single-restaurant cart rendered as a physical Lagos paper receipt with TicketEdge zig-zag perforation, quantities, and delivery breakdown."
+                  aria-label="Inspect Receipt Cart"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">06 / 11</span><span>Mobile · Checkout</span></div>
+                <h4>Torn-Edge Paper Receipt Cart</h4>
+                <p>Styled like a real physical food ticket with Space Mono totals and tactile quantity controls.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.18s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/tracking.jpg"
+                    alt="Chowza live illustrated rider tracking screen — Rider dey come" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/tracking.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="07 · Live Illustrated Rider Tracking — Rider dey come"
+                  data-lightbox-desc="Illustrated Lagos delivery roadmap with RoadProgress checkpoints, live ETA, rider contact details, and order stage milestones."
+                  aria-label="Inspect Rider Tracking"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">07 / 11</span><span>Mobile · Live Delivery</span></div>
+                <h4>Live Rider Tracking</h4>
+                <p>Illustrated road map showing your dispatch rider moving stop-by-stop toward your doorstep.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Flow C: 3-Role Marketplace (Login Picker, Kitchen Seller & Dispatch Rider) -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">C · Three-Sided Marketplace — Role Picker, Kitchen &amp; Dispatch Rider</h3>
+            <p class="qflow__note">One codebase serves every side of the Lagos food economy — switching seamlessly
+              between Customer, Kitchen operations, and Dispatch Riders at sign-in.</p>
+          </div>
+
+          <div class="qphones">
+            <figure class="qshot" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/login.jpg"
+                    alt="Chowza 3-Role Login Picker — Who you be? I wan chop, I dey cook, I be rider" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/login.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="08 · 3-Role Login — Who you be?"
+                  data-lightbox-desc="Welcome Back, Chief — pick your marketplace side (I wan chop / Customer, I dey cook / Kitchen, or I be rider / Rider) directly from tactile Slab tickets."
+                  aria-label="Inspect 3-Role Login"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">08 / 11</span><span>Mobile · Auth &amp; Roles</span></div>
+                <h4>3-Role Sign-In — “Who you be?”</h4>
+                <p>Instantly routes into Customer, Kitchen Seller, or Dispatch Rider tab navigators from one auth screen.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.08s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/seller.jpg"
+                    alt="Chowza Kitchen Dashboard — Today's sales, How orders dey go stages, and 7-day revenue"
+                    loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/seller.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="09 · Kitchen Dashboard — How orders dey go"
+                  data-lightbox-desc="Seller command centre with live Open/Closed status pill, daily sales card, 4-stage order queue (New, Cooking, Ready, Done), + New Dish CTA, and 7-day revenue chart."
+                  aria-label="Inspect Kitchen Dashboard"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">09 / 11</span><span>Mobile · Seller Kitchen</span></div>
+                <h4>Kitchen Operations Dashboard</h4>
+                <p>Daily ₦ sales, 4-stage order triage (New → Cooking → Ready → Done), dish creation, and 7-day revenue.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="qshot" data-reveal style="--reveal-delay:.16s">
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qphone">
+                  <img src="../assets/images/quests/chowza/rider.jpg"
+                    alt="Chowza Dispatch Rider app — Today's earnings, Drop at Door active trip, and Ready for Pickup queue"
+                    loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/rider.jpg" data-lightbox-kind="phone"
+                  data-lightbox-title="10 · Dispatch Rider — Active Trip &amp; Pickup Queue"
+                  data-lightbox-desc="Rider home with plate badge, Online toggle, daily earnings &amp; rating, active Drop at Door card with illustrated scooter, and nearby Ready for Pickup jobs."
+                  aria-label="Inspect Dispatch Rider"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">10 / 11</span><span>Mobile · Dispatch Rider</span></div>
+                <h4>Dispatch Rider Road Feed</h4>
+                <p>Online status, trip earnings, active drop-off card, and nearby Victoria Island kitchen pickups with payout tags.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Flow D: Web Launch Site -->
+        <div class="qflow">
+          <div class="qflow__head">
+            <h3 class="qflow__title">D · Standalone Zero-Dependency Marketing Website</h3>
+            <p class="qflow__note">Hand-coded HTML/CSS/JS companion site where the hero is an interactive yellow Lagos
+              Danfo bus filled with dishes.</p>
+          </div>
+
+          <div class="qbrowsers">
+            <figure class="qshot qshot--browser qshot--wide" data-reveal>
+              <div class="qshot__stage" data-cursor="Zoom">
+                <div class="qbrowser">
+                  <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">chowza.ng</span></div>
+                  <img src="../assets/images/quests/chowza/cover.jpg" alt="Chowza Danfo bus website hero" loading="lazy">
+                </div>
+                <button class="qshot__hit" type="button"
+                  data-lightbox-src="../assets/images/quests/chowza/cover.jpg" data-lightbox-kind="web"
+                  data-lightbox-url="chowza.ng"
+                  data-lightbox-title="11 · Chowza Marketing Website — Danfo Hero"
+                  data-lightbox-desc="Zero-dependency HTML/CSS/JS product launch page turning the iconic Lagos Danfo bus into an interactive menu billboard."
+                  aria-label="Inspect Chowza Website"></button>
+              </div>
+              <figcaption class="qshot__cap">
+                <div class="qshot__meta"><span class="qshot__num">11 / 11</span><span>Web · Launch Site</span></div>
+                <h4>Danfo Bus Marketing Site</h4>
+                <p>Instant-load vanilla web experience translating the mobile app's Lagos street energy to desktop.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05. STACK ============ -->
+    <section class="qblock" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(05) Full technology stack</p>
+          <h2 class="qblock__title" id="stack-title">Crafted primitives over off-the-shelf UI kits.</h2>
+        </div>
+
+        <ul class="tag-list" data-reveal>
+          <li>React Native 0.86</li>
+          <li>Expo 57</li>
+          <li>TypeScript</li>
+          <li>React Navigation 6</li>
+          <li>react-native-svg</li>
+          <li>AsyncStorage</li>
+          <li>expo-location</li>
+          <li>expo-haptics</li>
+          <li>Custom “Danfo” Design System</li>
+          <li>Vanilla HTML / CSS / JS</li>
+        </ul>
+
+        <div class="bio-actions" style="margin-top:2rem" data-reveal>
+          <a class="btn btn-primary btn-sm" href="../contact.html?topic=About%20Chowza">Talk to me about Chowza →</a>
+          <a class="btn btn-sm" href="../side-quests.html">← Back to all Side Quests</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT SIDE QUEST ============ -->
+    <section class="qnext-section" aria-label="Next side quest">
+      <div class="container">
+        <a class="qnext" href="owli.html" style="--next-bg:#ff4f12; --next-fg:#fbf9f4" data-cursor="Next quest">
+          <span class="qnext__eyebrow">Next Side Quest · SQ—03</span>
+          <span class="qnext__arrow" aria-hidden="true">→</span>
+          <strong class="qnext__title">OWLI</strong>
+          <p class="qnext__sub">From huh? to oh. — FSRS spaced repetition, Night Sky mastery map &amp; Study Circles.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox -->
+    <dialog class="qlightbox" id="quest-lightbox" aria-label="Screen viewer">
+      <button class="icon-btn dialog-close" type="button" aria-label="Close viewer">✕</button>
+      <div class="qlightbox__inner">
+        <div class="qlightbox__stage" data-kind="phone" data-lb-stage>
+          <div class="stage-device">
+            <div class="stage-chrome" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span data-lb-url>chowza.ng</span>
+            </div>
+            <img src="../assets/images/quests/chowza/cover.jpg" alt="" data-lb-img>
+          </div>
+          <button class="stage-nav stage-nav--prev" type="button" data-lb-prev aria-label="Previous screen">‹</button>
+          <button class="stage-nav stage-nav--next" type="button" data-lb-next aria-label="Next screen">›</button>
+        </div>
+        <div class="qlightbox__bar">
+          <div class="qlightbox__info">
+            <span class="qlightbox__title" data-lb-title>Screen</span>
+            <span class="qlightbox__desc" data-lb-desc></span>
+          </div>
+          <div class="qlightbox__meta">
+            <span data-lb-count>1 / 11</span>
+            <span class="dialog-kind-pill" data-lb-kind>Mobile · ← / →</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow">(Next) Want a product with real personality &amp; engineering depth?</p>
+        <a class="footer-big" href="../contact.html">Let's build <span class="arrow-circle"
+            aria-hidden="true">→</span><br>something</a>
+      </div>
+
+      <div class="footer-quick">
+        <button class="quick-btn" type="button" data-copy-email="fikayomishonuyi@gmail.com" data-cursor="Copy">
+          <span class="quick-btn__k" data-copy-label>Copy email</span>
+          <span class="quick-btn__v">fikayomishonuyi@gmail.com</span>
+          <span class="quick-btn__i" data-copy-icon aria-hidden="true">⧉</span>
+        </button>
+        <a class="quick-btn quick-btn--cv" href="../assets/cv/Fikayomi-Shonuyi-CV.pdf" download data-cursor="Grab CV">
+          <span class="quick-btn__k">Résumé · PDF</span>
+          <span class="quick-btn__v">Download CV</span>
+          <span class="quick-btn__i" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-label">Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../work.html">Work</a></li>
+            <li><a href="../side-quests.html">Side Quests</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Techflame-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/fikayomishonuyi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/FikayomiDev" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+            <li><a href="https://www.instagram.com/fikayomi.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Lagos, Nigeria</h2>
+          <p class="footer-clock" data-clock>--:--:-- WAT</p>
+          <p class="footer-small">West Africa Time · UTC+1</p>
+        </div>
+        <div class="footer-top">
+          <button class="btn btn-sm to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Fikayomi Shonuyi.</p>
+        <p>Built with intention · NG → World</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

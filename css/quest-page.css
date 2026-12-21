@@ -1,0 +1,1001 @@
+/* ==========================================================================
+   FIKAYOMI. — Dedicated Side Quest Deep-Dive Pages (quests/*.html)
+   Loaded after ../css/style.css · reuses all FIKAYOMI. tokens & light/dark mode
+   ========================================================================== */
+
+.qpage {
+  --q-accent: var(--acid);
+  --q-on: var(--ink);
+  --q-tint: color-mix(in srgb, var(--q-accent) 14%, var(--surface));
+}
+
+.qpage--movo {
+  --q-accent: #16c784;
+  --q-on: #0a0a0a;
+}
+
+.qpage--chowza {
+  --q-accent: #ffc60a;
+  --q-on: #15120d;
+}
+
+.qpage--owli {
+  --q-accent: #ff4f12;
+  --q-on: #fbf9f4;
+}
+
+/* Work Case Study Accents (work/*.html) */
+.wpage--acid {
+  --q-accent: #d7ff3a;
+  --q-on: #0e0e0c;
+}
+
+.wpage--emerald {
+  --q-accent: #16c784;
+  --q-on: #0a0a0a;
+}
+
+.wpage--amber {
+  --q-accent: #ffc60a;
+  --q-on: #15120d;
+}
+
+.wpage--flare {
+  --q-accent: #ff5a1f;
+  --q-on: #fbf9f4;
+}
+
+.wpage--cobalt {
+  --q-accent: #60a5fa;
+  --q-on: #0b1120;
+}
+
+.wpage--forest {
+  --q-accent: #22c55e;
+  --q-on: #07150d;
+}
+
+.wpage--sky {
+  --q-accent: #38bdf8;
+  --q-on: #08131d;
+}
+
+:root[data-theme="light"] .wpage--acid .qhero__hook em,
+:root[data-theme="light"] .wpage--acid .qmeta a {
+  color: #4a6a00;
+}
+
+:root[data-theme="light"] .wpage--emerald .qhero__hook em,
+:root[data-theme="light"] .wpage--forest .qhero__hook em {
+  color: #087f51;
+}
+
+:root[data-theme="light"] .wpage--amber .qhero__hook em {
+  color: #a16207;
+}
+
+:root[data-theme="light"] .wpage--cobalt .qhero__hook em,
+:root[data-theme="light"] .wpage--sky .qhero__hook em {
+  color: #1d4ed8;
+}
+
+:root[data-theme="light"] .wpage--flare .qhero__hook em {
+  color: #c23508;
+}
+
+/* ---------- Hero ---------- */
+.qhero {
+  padding: clamp(2rem, 5.5vw, 4.25rem) 0 clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.qhero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.qback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-soft);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.35s var(--ease-out);
+}
+
+.qback:hover {
+  background: var(--q-accent);
+  border-color: var(--q-accent);
+  color: var(--q-on);
+  transform: translateX(-3px);
+}
+
+.qhero__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.qhero__grid > * {
+  min-width: 0;
+}
+
+.qhero__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.qhero__id i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--q-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--q-accent) 22%, transparent);
+}
+
+.qhero__title {
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(2.15rem, 6.8vw, 6.2rem);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.qhero__hook {
+  max-width: 28ch;
+  font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.qhero__hook em {
+  font-style: normal;
+  color: var(--q-accent);
+}
+
+:root[data-theme="light"] .qpage--chowza .qhero__hook em {
+  color: #b48300;
+}
+
+:root[data-theme="light"] .qpage--movo .qhero__hook em {
+  color: #087f51;
+}
+
+.qhero__sub {
+  max-width: 56ch;
+  margin-top: 1.1rem;
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  color: var(--text-soft);
+}
+
+.qmeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2.25rem, 5vw, 3.75rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.qmeta dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.qmeta dd {
+  margin-top: 0.35rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.qmeta dd a {
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: opacity 0.2s;
+}
+
+.qmeta dd a:hover {
+  opacity: 0.78;
+}
+
+.qlive-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--q-accent) 55%, var(--line-strong));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--q-accent) 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease-out);
+}
+
+.qlive-pill:hover {
+  background: var(--q-accent);
+  border-color: var(--q-accent);
+  color: var(--q-on);
+  transform: translateY(-2px);
+}
+
+.qcover__stage {
+  position: relative;
+  cursor: zoom-in;
+}
+
+/* ---------- Process Steps (How it works) ---------- */
+.csteps {
+  list-style: none;
+  counter-reset: cstep;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.15rem;
+}
+
+.csteps li {
+  counter-increment: cstep;
+  padding: 1.45rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.csteps li::before {
+  content: "0" counter(cstep);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+}
+
+.csteps h3 {
+  font-size: 1.08rem;
+}
+
+.csteps p {
+  font-size: 0.94rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Site Structure Map (Pages & Primary Actions) ---------- */
+.cmap {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.cmap li {
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.cmap li.is-cta {
+  background: var(--q-accent);
+  border-color: var(--q-accent);
+  color: var(--q-on);
+  font-weight: 600;
+}
+
+.cmap__note {
+  margin-top: 1.25rem;
+  max-width: 60ch;
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+
+/* ---------- Mixed Desktop + Mobile Case Study Screen Grid ---------- */
+.wscreens-grid {
+  display: grid;
+  gap: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.wscreens-grid .qshot--phone .qshot__stage {
+  flex: 1;
+}
+
+/* ---------- Outcomes Checklist ---------- */
+.cdone {
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+.cdone li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.cdone li::before {
+  content: "✓";
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+/* ---------- Hero Cover Showcase ---------- */
+.qcover-wrap {
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.qcover {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 3.8vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(95% 90% at 50% 42%, color-mix(in srgb, var(--q-accent) 26%, #141412), #0f0f0d 78%);
+  border: 1px solid var(--line);
+}
+
+.qcover__stage {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+/* ---------- Reusable Editorial Browser & Phone Frames ---------- */
+.qbrowser {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #141412;
+  box-shadow: 0 0 0 1px rgba(242, 238, 227, 0.12), 0 32px 70px -28px rgba(0, 0, 0, 0.8);
+  transition: transform 0.65s var(--ease-out), box-shadow 0.45s;
+}
+
+.qbrowser__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  background: #232320;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.qbrowser__bar i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #55554d;
+}
+
+.qbrowser__bar i:nth-child(1) {
+  background: var(--flare);
+}
+
+.qbrowser__bar i:nth-child(2) {
+  background: var(--acid);
+}
+
+.qbrowser__url {
+  max-width: 65%;
+  margin: 0 auto;
+  padding: 2px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: #141412;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #9c998d;
+  transform: translateX(-16px);
+}
+
+.qbrowser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+.qphone {
+  width: min(100%, 272px);
+  margin-inline: auto;
+  padding: 9px;
+  border-radius: 38px;
+  background: #0b0b0c;
+  box-shadow: 0 0 0 1px rgba(242, 238, 227, 0.16), 0 34px 72px -26px rgba(0, 0, 0, 0.85);
+  transition: transform 0.65s var(--ease-out), box-shadow 0.45s;
+}
+
+.qphone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 29px;
+}
+
+/* ---------- Editorial Content Blocks ---------- */
+.qblock {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.qblock__head {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.qblock__title {
+  font-size: clamp(1.55rem, 3.6vw, 2.75rem);
+  line-height: 1.3;
+  max-width: 24ch;
+}
+
+.qstory-grid {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.qbig {
+  font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.qprose {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 60ch;
+  color: var(--text-soft);
+  font-size: 1.03rem;
+}
+
+.qprose strong {
+  color: var(--text);
+}
+
+/* Pillars / Challenges */
+.qpillars {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.qpillars li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.qpillars__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.qpillars h3 {
+  font-size: 1.12rem;
+}
+
+.qpillars p {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+/* Architecture Cards */
+.qarch-grid {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.qarch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color 0.3s, transform 0.45s var(--ease-out);
+}
+
+.qarch-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+
+.qarch-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.qarch-card h3 {
+  font-size: 1.2rem;
+}
+
+.qarch-card p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.qarch-card__code {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+/* Design System Swatches & Primitives */
+.qdesign-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.qswatches {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.85rem;
+}
+
+.qswatch {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.qswatch__chip {
+  height: 82px;
+  background: var(--sw, #111);
+  border-bottom: 1px solid var(--line);
+}
+
+.qswatch__info {
+  padding: 0.7rem 0.85rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.qswatch__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.qswatch__hex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.qprimitives {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.85rem;
+}
+
+.qprimitives li {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.qprimitives strong {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-text);
+}
+
+.qprimitives span {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Screen Flow Chapters (EVERY SCREEN!) ---------- */
+.qflow {
+  margin-top: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.qflow:first-of-type {
+  margin-top: 0;
+}
+
+.qflow__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.qflow__title {
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+}
+
+.qflow__note {
+  font-size: 0.94rem;
+  color: var(--text-soft);
+  max-width: 52ch;
+}
+
+/* Phone screen showcase grid */
+.qphones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.qshot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.qshot:hover {
+  border-color: var(--line-strong);
+}
+
+.qshot__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(90% 85% at 50% 42%, color-mix(in srgb, var(--q-accent) 16%, #141412), #0f0f0d 78%);
+  border-bottom: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.qshot:hover .qphone {
+  transform: translateY(-6px);
+}
+
+.qshot:hover .qbrowser {
+  transform: translateY(-5px);
+}
+
+.qshot__cap {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.3rem 1.25rem;
+}
+
+.qshot__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.qshot__num {
+  color: var(--accent-text);
+}
+
+.qshot__cap h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.qshot__cap p {
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--text-soft);
+}
+
+.qshot__hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+/* Browser screen showcase grid */
+.qbrowsers {
+  display: grid;
+  gap: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.qshot--wide {
+  grid-column: 1 / -1;
+}
+
+.qshot--browser .qshot__stage {
+  padding: clamp(1rem, 2.5vw, 1.85rem);
+}
+
+/* ---------- Fullscreen Lightbox ---------- */
+.qlightbox {
+  width: min(100% - 24px, 1080px);
+  max-width: none;
+  max-height: min(100% - 24px, 92vh);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.qlightbox[open] {
+  animation: dialogIn 0.4s var(--ease-out) both;
+}
+
+.qlightbox::backdrop {
+  background: rgba(8, 8, 6, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+body:has(.qlightbox[open]) {
+  overflow: hidden;
+}
+
+.qlightbox__inner {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  max-height: 92vh;
+}
+
+.qlightbox__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  min-height: clamp(320px, 64vh, 660px);
+  background:
+    radial-gradient(95% 85% at 50% 42%, color-mix(in srgb, var(--q-accent) 18%, #141412), #0e0e0c 78%);
+}
+
+.qlightbox__stage[data-kind="web"] .stage-device {
+  max-width: 940px;
+}
+
+.qlightbox__stage[data-kind="web"] .stage-device img {
+  max-height: 66vh;
+}
+
+.qlightbox__stage[data-kind="phone"] .stage-device {
+  max-width: min(100%, 310px);
+}
+
+.qlightbox__stage[data-kind="phone"] .stage-device img {
+  max-height: 68vh;
+}
+
+.qlightbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.1rem clamp(1.25rem, 3vw, 1.85rem);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.qlightbox__info {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.qlightbox__title {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.qlightbox__desc {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.qlightbox__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- Next Side Quest Banner ---------- */
+.qnext-section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5.5rem);
+}
+
+.qnext {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border-radius: var(--radius-lg);
+  background: var(--next-bg, var(--acid));
+  color: var(--next-fg, var(--ink));
+  text-decoration: none;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.qnext:hover {
+  transform: translateY(-4px);
+}
+
+.qnext__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.74;
+}
+
+.qnext__title {
+  display: block;
+  margin-top: clamp(1.5rem, 4vw, 3.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 6.2vw, 5.2rem);
+  line-height: 1.24;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.qnext:hover .qnext__title {
+  transform: translateX(0.75rem);
+}
+
+.qnext__sub {
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  opacity: 0.84;
+}
+
+.qnext__arrow {
+  position: absolute;
+  top: clamp(1.5rem, 3.5vw, 2.75rem);
+  right: clamp(1.5rem, 3.5vw, 2.75rem);
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 5vw, 66px);
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.qnext:hover .qnext__arrow {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 760px) {
+  .qpillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .qarch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qbrowsers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wscreens-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .wscreens-grid .qshot--lead {
+    grid-column: span 8;
+  }
+
+  .wscreens-grid .qshot--phone {
+    grid-column: span 4;
+  }
+
+  .wscreens-grid .qshot--half {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 900px) {
+  .qhero__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .qstory-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .csteps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .csteps:has(li:nth-child(3):last-child),
+  .csteps:has(li:nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

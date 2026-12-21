@@ -1,97 +1,51 @@
-# FIKAYO.LAB — Student Portfolio & Academic Planner
+# FIKAYOMI. — Personal Portfolio
 
-A responsive, multi-page personal portfolio and academic management website for **Fikayomi Shonuyi**, designed and hand-coded with **HTML, CSS and vanilla JavaScript**. No frameworks, no templates and no build step.
-
-**CSC 106 · Introduction to Web Technologies · Practical Term Project**
-**Fikayomi Shonuyi · BSc Software Engineering · Miva Open University**
-
-🔗 **Live site:** https://fikayo-lab.vercel.app/
-📁 **Repository:** https://github.com/Techflame-dev/Fikayo-Lab
-
----
+The personal portfolio of **Fikayomi Shonuyi**, a Nigerian backend & full-stack engineer — hand-crafted with clean HTML, CSS, vanilla JavaScript, and a Vercel Serverless Function (`/api/contact`) for direct inbox delivery.
 
 ## Pages
 
-| Page | File | What it does |
+| Page | File | What's inside |
 | --- | --- | --- |
-| Home | `index.html` | Name and photo in a poster-style hero, welcome message, brief biography with animated stats, links to every section |
-| About Me | `about.html` | Education timeline, career aspirations, technical-skills table, hobbies and interests |
-| Projects | `projects.html` | Four live client websites with screenshots, descriptions, tags and links, plus category filters and a case-study dialog with a screen gallery |
-| Academic Planner | `planner.html` | Add tasks, mark them completed, delete them, filter them, track progress; includes a focus timer and soundtrack |
-| Contact | `contact.html` | Name / email / phone / message form with live JavaScript validation |
+| **01 Home** | `index.html` | Poster hero with duotone-to-color portrait pill, live Lagos (WAT) clock, pinned 2020–2026 cosine journey map, stacked showcase cards, full technical toolkit, Side Quests teaser, and room cards |
+| **02 About** | `about.html` | Experience (Meerge Africa, Agreonpay, Smean Global Consulting), 2020–2026 journey, full technical toolkit, vision & values, downloadable CV, and beyond-the-code stickers |
+| **03 Work** | `work.html` | Filterable directory of eight shipped backend systems & client websites with quick-view modals and links to full case studies |
+| **Case Studies** | `work/*.html` | Eight dedicated editorial case-study pages (`quick-market`, `agreonpay`, `ipostceoiam`, `builders-haven`, `yklc`, `natforge360`, `suulola-akinkunmi`, `famawode`) with challenges, architecture, 5-screen desktop+mobile walkthroughs, and fullscreen lightbox |
+| **04 Side Quests** | `side-quests.html` | Personal builds designed & engineered end-to-end — **Movo** (15 screens), **Chowza** (11 screens), and **OWLI** (12 screens) — with inline desktop/mobile switchers, quick modals, and full dedicated pages |
+| **Quest Deep Dives** | `quests/{movo,chowza,owli}.html` | Full standalone product & engineering monographs for Movo, Chowza, and OWLI showing every captured screen (38 total), real database/monorepo architecture, design tokens, and fullscreen keyboard lightbox |
+| **05 Contact** | `contact.html` | Validated contact form posting directly to `/api/contact` (`fikayomishonuyi@gmail.com`) with automatic Gmail/mailto/copy fallback, one-click copy email, and CV download |
 
-## How each requirement is met
+## Direct Contact Backend (`/api/contact`)
 
-### Functional requirements
-- **Homepage:** student name and photograph (`.hero`, `.portrait`), welcome message (`.hero-welcome`), navigation menu, brief biography (`#bio`) and a professional layout.
-- **About Me:** educational background (`#education`), career aspirations (`#aspirations`), technical skills (`#skills`), hobbies and interests (`#hobbies`).
-- **Projects:** four projects (Y.K.L.C. 2027, NatForge360°, Suulola Akinkunmi and O. Famawode), each with a description, screenshots and a live link.
-- **Academic Planner:** add tasks, mark tasks as completed and delete tasks, all in JavaScript (`js/planner.js`).
-- **Contact:** form with Name, Email Address, Phone Number and Message. JavaScript validation (`js/contact.js`) ensures:
-  - no field is empty
-  - the email format is valid (`/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`)
-  - the phone number contains only digits (`/^\d+$/`)
+`api/contact.js` is a Vercel Serverless Function (Node.js runtime) that validates submissions, filters bots via a hidden honeypot field, sends a formatted HTML + plain-text email straight to `fikayomishonuyi@gmail.com` (with `Reply-To` set to the visitor's email), and emits Vercel Custom Metrics (`contact.submissions`, `contact.duration_ms`).
 
-### HTML
-- **Semantic elements:** `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, `figcaption`, `address`, `time`, `dialog`, `details`/`summary`, `mark`, `cite`
-- **Forms:** contact form and add-task form, using labels, `fieldset`/`legend` and radio, select, date and textarea inputs
-- **Tables:** technical-skills table in `about.html` with `caption`, `thead`, `tbody`, `tfoot` and row/column `scope`
-- **Images:** portrait photo and project screenshots, all with descriptive `alt` text
-- **Hyperlinks:** site navigation, in-page jump links, `mailto:` / `tel:` links and external links
-- **Lists:** unordered, ordered and description lists (`ul`, `ol`, `dl`)
-- **Multimedia:** `<audio>` element on the planner page playing an original lo-fi loop (`assets/audio/focus-loop.wav`)
+Configure **either** email provider in Vercel Project Settings → Environment Variables (or in `.env.local` for local `vercel dev`; see `.env.example`):
 
-### CSS (`css/style.css`, a single external stylesheet)
-- **Responsive design:** mobile-first layout with media queries at 640px, 760px, 900px and 1000px, plus fluid `clamp()` typography
-- **Flexbox and CSS Grid:** used throughout, for example the header, project grid, planner layout and footer
-- **Navigation styling:** pill navigation with an active-page state, and a full-screen animated menu on mobile
-- **Animations and transitions:** split-letter headline reveal, scroll reveals, marquee tapes, page-transition curtain, hover effects and the task strike-through
-- **Consistent colour scheme:** design tokens on `:root` (ink, paper, acid lime, flare orange), with a full **light/dark theme**
-- **Mobile-friendly interface:** 44px+ touch targets, stacked table layout on small screens and no horizontal scrolling
+1. **Option A — Resend (Recommended, 1 variable):**
+   - `RESEND_API_KEY`: API key from [resend.com/api-keys](https://resend.com/api-keys)
+   - `CONTACT_FROM_EMAIL` *(optional)*: Verified sender address (defaults to `FIKAYOMI. Portfolio <onboarding@resend.dev>`)
+   - `CONTACT_TO_EMAIL` *(optional)*: Defaults to `fikayomishonuyi@gmail.com`
 
-### JavaScript
-- **Event handling:** click, submit, input, blur, change, keydown, pointer and scroll events
-- **DOM manipulation:** task items, dialog content, toasts, confetti and split-letter headlines are all created in JavaScript
-- **Form validation:** inline, accessible error messages (`aria-invalid`, `role="alert"`) on the contact and planner forms
-- **Dynamic content updates:** live progress ring, counters, clock, typewriter text and character counter
-- **Arrays and functions:** tasks are stored as an array of objects and changed with `filter`, `find`, `sort`, `map`, `some` and `every`; project case studies (text and screen galleries) are stored in an array
-- **Interactive task management:** add, complete, delete, filter and clear tasks, all saved in `localStorage`
+2. **Option B — Gmail SMTP App Password:**
+   - `GMAIL_USER`: `fikayomishonuyi@gmail.com`
+   - `GMAIL_APP_PASSWORD`: 16-character Google App Password from [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
 
-## Extras
-- Dark and light themes with a circular reveal transition (View Transitions API), remembered between visits
-- Pomodoro focus timer with a Web Audio chime that can also start the soundtrack
-- Keyboard shortcut: press <kbd>N</kbd> on the planner page to add a task
-- Respects `prefers-reduced-motion`, includes a skip link and visible focus states, and uses ARIA where it helps
-- Custom cursor on mouse and trackpad devices, a reading-progress bar, and confetti when every task is done
+## Run locally
 
-## Project structure
+Install dependencies and run with Vercel CLI (serves both static pages and `/api/contact`):
 
-```
-├── index.html
-├── about.html
-├── projects.html
-├── planner.html
-├── contact.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── main.js        # shared: theme, nav, scroll effects, transitions, toasts
-│   ├── projects.js    # filters + case-study dialog
-│   ├── planner.js     # task manager + focus timer + audio
-│   └── contact.js     # form validation
-└── assets/
-    ├── favicon.svg
-    ├── audio/focus-loop.wav
-    └── images/        # portrait + projects/ (cover + extra screens per project)
+```bash
+npm install
+npx vercel dev
 ```
 
-## Running locally
-Open `index.html` in any modern browser. To serve it locally instead:
+For static-only preview without the `/api/contact` endpoint:
 
 ```bash
 python -m http.server 8000
-# then visit http://localhost:8000
 ```
 
 ## Fonts
-[Boldonse](https://fonts.google.com/specimen/Boldonse) for display type, [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) for body text and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) for labels, all loaded from Google Fonts.
+
+- [Boldonse](https://fonts.google.com/specimen/Boldonse) — display headlines
+- [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) — UI & body copy
+- [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) — metadata, labels & live WAT clock

@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NatForge360° — Case Study | FIKAYOMI.</title>
+  <meta name="description"
+    content="Case study: NatForge360° — a nation-building consultancy website built around a 360° visual dial, live Lagos clock, six service pillars, and circular six-stage methodology.">
+  <meta name="theme-color" content="#0e0e0c">
+  <meta property="og:title" content="NatForge360° — Case Study · Fikayomi Shonuyi">
+  <meta property="og:description"
+    content="Forging nations. Shaping futures — editorial brand system anchored around an interactive 360° instrument.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://fikayomi-shonuyi.vercel.app/assets/images/projects/natforge360.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/quest-page.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('fikayomi-theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      window.addEventListener('load', function () { if (!window.FikPortfolio) root.classList.remove('js'); });
+    })();
+  </script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quest-page.js" defer></script>
+</head>
+
+<body class="qpage wpage--forest">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="FIKAYOMI. home">FIKAYOMI<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li style="--i:0"><a href="../index.html"><span class="nav-num">01</span>Home</a></li>
+          <li style="--i:1"><a href="../about.html"><span class="nav-num">02</span>About</a></li>
+          <li style="--i:2"><a href="../work.html" aria-current="page"><span class="nav-num">03</span>Work</a></li>
+          <li style="--i:3"><a href="../side-quests.html"><span class="nav-num">04</span>Side Quests</a></li>
+          <li style="--i:4"><a href="../contact.html"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <p class="nav-note">Backend &amp; Full-Stack Engineer · Lagos, Nigeria</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="qhero" aria-labelledby="case-title">
+      <div class="container">
+        <div class="qhero__top">
+          <a class="qback" href="../work.html">← All Work</a>
+          <a class="qlive-pill" href="https://natforge360.vercel.app/" target="_blank" rel="noopener">Visit natforge360.vercel.app ↗</a>
+        </div>
+
+        <div class="qhero__grid">
+          <div>
+            <p class="qhero__id"><i aria-hidden="true"></i>Case Study · 06 / 08 · Nation-Building Consultancy</p>
+            <h1 class="qhero__title" id="case-title" data-split>NatForge360°</h1>
+            <p class="qhero__hook">Forging nations. <em>Shaping futures.</em></p>
+            <p class="qhero__sub">Website for <strong>NatForge360°</strong>, a nation-building practice partnering with
+              governments, public institutions, and communities on place identity, institutional strategy, research, and
+              people empowerment.</p>
+          </div>
+
+          <nav class="jump-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#overview">Overview <span>01</span></a></li>
+              <li><a href="#challenge">The Challenge <span>02</span></a></li>
+              <li><a href="#flow">360° Approach <span>03</span></a></li>
+              <li><a href="#features">Key Features <span>04</span></a></li>
+              <li><a href="#screens">Screens &amp; Outcome <span>05</span></a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <dl class="qmeta">
+          <div>
+            <dt>Role</dt>
+            <dd>Design &amp; Development</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>5-Page Website</dd>
+          </div>
+          <div>
+            <dt>Built With</dt>
+            <dd>React · Vite · Tailwind CSS · Vercel</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd><a href="https://natforge360.vercel.app/" target="_blank" rel="noopener">natforge360.vercel.app ↗</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ HERO COVER ============ -->
+    <section class="qcover-wrap" aria-label="NatForge360° homepage showcase">
+      <div class="container">
+        <figure class="qcover" data-reveal>
+          <div class="qcover__stage" data-cursor="Zoom">
+            <div class="qbrowser">
+              <div class="qbrowser__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="qbrowser__url">natforge360.vercel.app</span>
+              </div>
+              <img src="../assets/images/projects/natforge360.jpg"
+                alt="NatForge360° homepage featuring the animated 360-degree dial" width="1400" height="705">
+            </div>
+            <button class="qshot__hit" type="button"
+              data-lightbox-src="../assets/images/projects/natforge360.jpg" data-lightbox-kind="web"
+              data-lightbox-url="natforge360.vercel.app"
+              data-lightbox-title="01 · NatForge360° — Hero 360° Dial"
+              data-lightbox-desc="Editorial hero turning the brand name into an interactive ticked dial that counts its way around to 360°."
+              aria-label="Inspect NatForge360° Hero"></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01. OVERVIEW ============ -->
+    <section class="qblock" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(01) Overview</p>
+          <h2 class="qblock__title" id="overview-title">Rejecting dense policy templates for one unmistakable visual idea.</h2>
+        </div>
+
+        <div class="qstory-grid">
+          <p class="qbig" data-reveal>Public-sector and nation-building work is usually buried in heavy PDFs and stock
+            handshakes. NatForge360° takes a sharper line: confident editorial typography, deep green restraint, and one
+            idea made kinetic — 360°.</p>
+          <div class="qprose" data-reveal>
+            <p>That single metaphor threads through every interaction: a ticked <strong>360° dial</strong> in the hero,
+              a six-stage methodology drawn as a continuous circle rather than a linear sales funnel, and a corner ring
+              that measures reading progress in degrees.</p>
+            <p>Across all five pages (Home, About, Work, Insights, Connect), every narrative resolves to the same calm,
+              executive call to action: <strong>Start a conversation</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02. THE CHALLENGE ============ -->
+    <section class="qblock" id="challenge" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(02) The challenge</p>
+          <h2 class="qblock__title" id="challenge-title">Making abstract institutional strategy tangible.</h2>
+        </div>
+
+        <ol class="qpillars">
+          <li data-reveal>
+            <span class="qpillars__num">01 · Abstract Scope</span>
+            <h3>Big, abstract work</h3>
+            <p>Place identity and institutional reform are hard to visualise. The practice needed one cohesive visual
+              instrument strong enough to anchor the entire brand.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.08s">
+            <span class="qpillars__num">02 · Cohesive Practice</span>
+            <h3>Six services, one forge</h3>
+            <p>Six distinct capabilities had to read as one integrated craft — “six materials, one forge” — rather than
+              an uninspired agency menu.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.16s">
+            <span class="qpillars__num">03 · Executive Tone</span>
+            <h3>Credibility without bureaucracy</h3>
+            <p>Governments and development partners expect institutional seriousness, without the experience feeling
+              stiff, dated, or cold.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 03. HOW IT WORKS ============ -->
+    <section class="qblock" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(03) Methodology</p>
+          <h2 class="qblock__title" id="flow-title">A continuous 360° circle, not a funnel.</h2>
+        </div>
+
+        <ol class="csteps">
+          <li data-reveal>
+            <h3>Understand</h3>
+            <p>Map the place, the people, existing assets, and the unsaid institutional constraints.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.05s">
+            <h3>Listen</h3>
+            <p>Engage directly with the citizens and communities living with every policy decision.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.1s">
+            <h3>Define</h3>
+            <p>Set a strategic direction traceable directly back to grounded field evidence.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.15s">
+            <h3>Equip</h3>
+            <p>Build the tools, partnerships, and internal systems required to carry the strategy.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.2s">
+            <h3>Activate</h3>
+            <p>Translate approved programmes cleanly from policy paper into living civic practice.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.25s">
+            <h3>Measure &amp; learn</h3>
+            <p>Evaluate real outcomes and feed every lesson straight back into stage one.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 04. KEY FEATURES ============ -->
+    <section class="qblock" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(04) Key features</p>
+          <h2 class="qblock__title" id="features-title">Precision interaction design built for executive readers.</h2>
+        </div>
+
+        <ul class="qarch-grid">
+          <li class="qarch-card" data-reveal>
+            <span class="qarch-card__tag">01 · Hero Instrument</span>
+            <h3>The Animated 360° Dial</h3>
+            <p>Turns the brand mark into a tactile precision dial that animates tick-by-tick all the way around to 360°.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.05s">
+            <span class="qarch-card__tag">02 · Live Presence</span>
+            <h3>Live Lagos Clock &amp; Status</h3>
+            <p>Real-time local Lagos clock paired with an “open for conversations” indicator anchoring the practice
+              geographically.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.1s">
+            <span class="qarch-card__tag">03 · Capabilities</span>
+            <h3>Six Numbered Service Pillars</h3>
+            <p>Place identity, institutional strategy, research, and community engagement structured in one authoritative
+              ledger.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.15s">
+            <span class="qarch-card__tag">04 · Field Gallery</span>
+            <h3>Places, People &amp; Institutions</h3>
+            <p>Interactive accordion slice gallery spanning seven field themes — hover any slice to expand its story.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.2s">
+            <span class="qarch-card__tag">05 · Navigation</span>
+            <h3>Four Clear Doors In</h3>
+            <p>About, Work, Insights, and Connect presented with a crisp one-line promise of what each room delivers.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.25s">
+            <span class="qarch-card__tag">06 · Micro-Detail</span>
+            <h3>Scroll Progress in Degrees</h3>
+            <p>A subtle corner dial counts reading depth from 0° to 360° as visitors move through the page.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 05. SCREENS ============ -->
+    <section class="qblock" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(05) Screens · Click any screen to zoom</p>
+          <h2 class="qblock__title" id="screens-title">Editorial spreads &amp; mobile 360° dial.</h2>
+        </div>
+
+        <div class="wscreens-grid">
+          <figure class="qshot qshot--browser qshot--lead" data-reveal>
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">natforge360.vercel.app</span></div>
+                <img src="../assets/images/projects/natforge360/desk-1.jpg"
+                  alt="NatForge360° — Premise and core pillars" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/natforge360/desk-1.jpg" data-lightbox-kind="web"
+                data-lightbox-url="natforge360.vercel.app"
+                data-lightbox-title="02 · The Premise &amp; What We Do"
+                data-lightbox-desc="High-contrast editorial typography framing NatForge360°'s core thesis for institutional partners."
+                aria-label="Inspect Premise"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">02 / 05</span><span>Desktop · Premise</span></div>
+              <h4>Premise &amp; Core Thesis</h4>
+              <p>Establishes institutional clarity and restraint right below the hero dial.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--phone" data-reveal style="--reveal-delay:.08s">
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qphone">
+                <img src="../assets/images/projects/natforge360/phone-0.jpg"
+                  alt="NatForge360° — Mobile homepage with 360-degree dial" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/natforge360/phone-0.jpg" data-lightbox-kind="phone"
+                data-lightbox-title="03 · NatForge360° Mobile View"
+                data-lightbox-desc="Responsive layout retaining the signature 360° dial and crisp type rhythm on mobile."
+                aria-label="Inspect Mobile View"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">03 / 05</span><span>Mobile · Responsive</span></div>
+              <h4>Mobile 360° Hero</h4>
+              <p>Preserves the instrument aesthetic cleanly on handheld screens.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--browser qshot--half" data-reveal>
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">natforge360.vercel.app</span></div>
+                <img src="../assets/images/projects/natforge360/desk-2.jpg"
+                  alt="NatForge360° — Six service pillars" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/natforge360/desk-2.jpg" data-lightbox-kind="web"
+                data-lightbox-url="natforge360.vercel.app"
+                data-lightbox-title="04 · Six Service Pillars"
+                data-lightbox-desc="Numbered editorial capability matrix uniting six consultancy practices under one forge."
+                aria-label="Inspect Six Service Pillars"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">04 / 05</span><span>Desktop · Capabilities</span></div>
+              <h4>Six Service Pillars</h4>
+              <p>Structured numbered layout making complex public-sector services effortless to scan.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--browser qshot--half" data-reveal style="--reveal-delay:.08s">
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">natforge360.vercel.app</span></div>
+                <img src="../assets/images/projects/natforge360/desk-4.jpg"
+                  alt="NatForge360° — Kinetic marquee and four entry doors" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/natforge360/desk-4.jpg" data-lightbox-kind="web"
+                data-lightbox-url="natforge360.vercel.app"
+                data-lightbox-title="05 · Marquee &amp; Four Entry Doors"
+                data-lightbox-desc="Kinetic band transitioning into clear entry doors for About, Work, Insights, and Connect."
+                aria-label="Inspect Entry Doors"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">05 / 05</span><span>Desktop · Navigation</span></div>
+              <h4>Marquee &amp; Four Entry Doors</h4>
+              <p>Guides institutional visitors cleanly deeper into the practice or straight to Connect.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06. OUTCOME & STACK ============ -->
+    <section class="qblock" id="outcome" aria-labelledby="outcome-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(06) Outcome &amp; stack</p>
+          <h2 class="qblock__title" id="outcome-title">What shipped.</h2>
+        </div>
+
+        <ul class="cdone" data-reveal>
+          <li>Live five-page site at <strong>natforge360.vercel.app</strong> (Home, About, Work, Insights, Connect)</li>
+          <li>Distinct editorial brand system unified around the animated 360° dial and degree scroll ring</li>
+          <li>Six service pillars, circular six-stage methodology, and persistent “Start a Conversation” conversion path</li>
+        </ul>
+
+        <ul class="tag-list" data-reveal>
+          <li>React</li>
+          <li>Vite</li>
+          <li>Tailwind CSS</li>
+          <li>Vercel</li>
+          <li>Brand &amp; Motion</li>
+        </ul>
+
+        <div class="bio-actions" style="margin-top:2rem" data-reveal>
+          <a class="btn btn-primary btn-sm" href="https://natforge360.vercel.app/" target="_blank" rel="noopener">Visit natforge360.vercel.app ↗</a>
+          <a class="btn btn-sm" href="../contact.html?topic=About%20NatForge360">Ask about this build →</a>
+          <a class="btn btn-sm" href="../work.html">← All 8 projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT CASE STUDY ============ -->
+    <section class="qnext-section" aria-label="Next case study">
+      <div class="container">
+        <a class="qnext" href="suulola-akinkunmi.html" style="--next-bg:#38bdf8; --next-fg:#08131d" data-cursor="Next project">
+          <span class="qnext__eyebrow">Next Case Study · 07 / 08</span>
+          <span class="qnext__arrow" aria-hidden="true">→</span>
+          <strong class="qnext__title">Suulola Akinkunmi</strong>
+          <p class="qnext__sub">From potential to expression — personal flagship for a lawyer, TEDx speaker &amp; founder of Talk Tribe.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox -->
+    <dialog class="qlightbox" id="quest-lightbox" aria-label="Screen viewer">
+      <button class="icon-btn dialog-close" type="button" aria-label="Close viewer">✕</button>
+      <div class="qlightbox__inner">
+        <div class="qlightbox__stage" data-kind="web" data-lb-stage>
+          <div class="stage-device">
+            <div class="stage-chrome" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span data-lb-url>natforge360.vercel.app</span>
+            </div>
+            <img src="../assets/images/projects/natforge360.jpg" alt="" data-lb-img>
+          </div>
+          <button class="stage-nav stage-nav--prev" type="button" data-lb-prev aria-label="Previous screen">‹</button>
+          <button class="stage-nav stage-nav--next" type="button" data-lb-next aria-label="Next screen">›</button>
+        </div>
+        <div class="qlightbox__bar">
+          <div class="qlightbox__info">
+            <span class="qlightbox__title" data-lb-title>Screen</span>
+            <span class="qlightbox__desc" data-lb-desc></span>
+          </div>
+          <div class="qlightbox__meta">
+            <span data-lb-count>1 / 5</span>
+            <span class="dialog-kind-pill" data-lb-kind>Desktop · ← / →</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow">(Next) Want an editorial flagship with real conceptual craft?</p>
+        <a class="footer-big" href="../contact.html">Let's build <span class="arrow-circle"
+            aria-hidden="true">→</span><br>something</a>
+      </div>
+
+      <div class="footer-quick">
+        <button class="quick-btn" type="button" data-copy-email="fikayomishonuyi@gmail.com" data-cursor="Copy">
+          <span class="quick-btn__k" data-copy-label>Copy email</span>
+          <span class="quick-btn__v">fikayomishonuyi@gmail.com</span>
+          <span class="quick-btn__i" data-copy-icon aria-hidden="true">⧉</span>
+        </button>
+        <a class="quick-btn quick-btn--cv" href="../assets/cv/Fikayomi-Shonuyi-CV.pdf" download data-cursor="Grab CV">
+          <span class="quick-btn__k">Résumé · PDF</span>
+          <span class="quick-btn__v">Download CV</span>
+          <span class="quick-btn__i" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-label">Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../work.html">Work</a></li>
+            <li><a href="../side-quests.html">Side Quests</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Techflame-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/fikayomishonuyi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/FikayomiDev" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+            <li><a href="https://www.instagram.com/fikayomi.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Lagos, Nigeria</h2>
+          <p class="footer-clock" data-clock>--:--:-- WAT</p>
+          <p class="footer-small">West Africa Time · UTC+1</p>
+        </div>
+        <div class="footer-top">
+          <button class="btn btn-sm to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Fikayomi Shonuyi.</p>
+        <p>Built with intention · NG → World</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

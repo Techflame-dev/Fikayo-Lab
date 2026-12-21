@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side Quests — Movo, Chowza &amp; OWLI | FIKAYOMI.</title>
+  <meta name="description"
+    content="Personal products designed, architected, and built by Fikayomi Shonuyi on his own clock: Movo (multi-currency fintech), Chowza (Lagos food delivery), and OWLI (FSRS learning environment).">
+  <meta name="theme-color" content="#0e0e0c">
+  <meta property="og:title" content="Side Quests — Fikayomi Shonuyi">
+  <meta property="og:description"
+    content="Movo, Chowza, and OWLI — personal products built end-to-end with bespoke design languages and full-stack architectures.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://fikayomi-shonuyi.vercel.app/assets/og.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('fikayomi-theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      window.addEventListener('load', function () { if (!window.FikPortfolio) root.classList.remove('js'); });
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+  <script src="js/side-quests.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="FIKAYOMI. home">FIKAYOMI<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li style="--i:0"><a href="index.html"><span class="nav-num">01</span>Home</a></li>
+          <li style="--i:1"><a href="about.html"><span class="nav-num">02</span>About</a></li>
+          <li style="--i:2"><a href="work.html"><span class="nav-num">03</span>Work</a></li>
+          <li style="--i:3"><a href="side-quests.html" aria-current="page"><span class="nav-num">04</span>Side
+              Quests</a></li>
+          <li style="--i:4"><a href="contact.html"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <p class="nav-note">Backend &amp; Full-Stack Engineer · Lagos, Nigeria</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>(04) Personal builds</p>
+          <h1 class="page-title" id="page-title" data-split>Side quests</h1>
+          <p class="page-lede">Things I build on my own clock — real products, full system architectures, and
+            opinionated design languages taken from onboarding flows all the way to working code.</p>
+        </div>
+        <nav class="jump-nav" aria-label="On this page">
+          <ul>
+            <li><a href="#movo">Movo — Fintech <span>01</span></a></li>
+            <li><a href="#chowza">Chowza — Food Delivery <span>02</span></a></li>
+            <li><a href="#owli">OWLI — Learning Engine <span>03</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section--flush-top" aria-label="Personal builds showcase">
+      <div class="container">
+        <dl class="quest-summary-bar" data-reveal>
+          <div>
+            <dt>Active builds</dt>
+            <dd>3 original products</dd>
+          </div>
+          <div>
+            <dt>Live snapshots</dt>
+            <dd>38 screens · Onboarding → App</dd>
+          </div>
+          <div>
+            <dt>Ownership</dt>
+            <dd>Brand, UI, Mobile &amp; Backend</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Working code &amp; active R&amp;D</dd>
+          </div>
+        </dl>
+
+        <div class="quest-stack">
+          <!-- ==================== 01 · MOVO ==================== -->
+          <article class="quest-dossier" id="movo" data-quest="movo" style="--q-accent:#16c784; --q-on:#0e0e0c"
+            data-reveal>
+            <header class="quest-dossier__head">
+              <span class="quest-dossier__id"><i class="quest-swatch" aria-hidden="true"></i>SQ—01 · Multi-currency
+                Fintech</span>
+              <span>4-app monorepo · 15 live screens</span>
+            </header>
+
+            <div class="quest-dossier__grid">
+              <div class="quest-stage-col">
+                <figure class="quest-stage" data-kind="web" data-cursor="Zoom">
+                  <div class="stage-device">
+                    <div class="stage-chrome" aria-hidden="true">
+                      <i></i><i></i><i></i>
+                      <span data-stage-url>movo.to</span>
+                    </div>
+                    <img src="assets/images/quests/movo/cover.jpg" alt="Movo web landing page — Money that moves."
+                      data-stage-img>
+                  </div>
+                  <button class="media-hit" type="button" data-open-quest="movo"><span class="sr-only">Open Movo full
+                      breakdown</span></button>
+                  <button class="stage-nav stage-nav--prev" type="button" data-inline-prev
+                    aria-label="Previous Movo screen">‹</button>
+                  <button class="stage-nav stage-nav--next" type="button" data-inline-next
+                    aria-label="Next Movo screen">›</button>
+                </figure>
+                <div class="quest-caption">
+                  <span data-stage-caption>1 / 15 · Web landing — Money that moves.</span>
+                  <span class="dialog-kind-pill" data-stage-kind>Desktop</span>
+                </div>
+                <div class="quest-tabs" role="group" aria-label="Movo screens" data-inline-tabs></div>
+              </div>
+
+              <div class="quest-info">
+                <h2 class="quest-title">Movo</h2>
+                <p class="quest-tagline">Money that moves — Naira, Dollars, Pounds, and Euros in one clean app.</p>
+                <p class="quest-desc">Built for Nigerians who earn globally and spend locally. Three animated onboarding
+                  stories introduce USD/GBP/EUR receiving accounts, flat ₦10 bank payouts, and bill payments returning
+                  <strong>Sparks</strong> cashback (₦1 each) — backed by a PIN-locked mobile wallet, NestJS API, and the
+                  <strong>Movo Control</strong> ops &amp; KYC compliance console.
+                </p>
+
+                <dl class="quest-specs">
+                  <div class="quest-spec">
+                    <dt>Monorepo apps</dt>
+                    <dd>Mobile · Web · Control · API</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Backend modules</dt>
+                    <dd>Wallets · Transfers · FX · KYC · VTU</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Mobile UX</dt>
+                    <dd>3-story onboarding · PIN ring · QR</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Ops &amp; Compliance</dt>
+                    <dd>RBAC · NIN/BVN KYC review queue</dd>
+                  </div>
+                </dl>
+
+                <ul class="tag-list tag-list--sm">
+                  <li>Turborepo</li>
+                  <li>NestJS</li>
+                  <li>PostgreSQL</li>
+                  <li>Drizzle ORM</li>
+                  <li>React Native</li>
+                  <li>Expo</li>
+                  <li>React 19</li>
+                  <li>Motion</li>
+                </ul>
+
+                <div class="quest-actions">
+                  <a class="btn btn-primary btn-sm" href="quests/movo.html">Full page &amp; all 15 screens →</a>
+                  <button class="btn btn-sm" type="button" data-open-quest="movo">Quick modal</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== 02 · CHOWZA ==================== -->
+          <article class="quest-dossier" id="chowza" data-quest="chowza" style="--q-accent:#ffc60a; --q-on:#0e0e0c"
+            data-reveal>
+            <header class="quest-dossier__head">
+              <span class="quest-dossier__id"><i class="quest-swatch" aria-hidden="true"></i>SQ—02 · Lagos Food
+                Delivery</span>
+              <span>3-sided mobile app + web · 11 live screens</span>
+            </header>
+
+            <div class="quest-dossier__grid">
+              <div class="quest-stage-col">
+                <figure class="quest-stage" data-kind="web" data-cursor="Zoom">
+                  <div class="stage-device">
+                    <div class="stage-chrome" aria-hidden="true">
+                      <i></i><i></i><i></i>
+                      <span data-stage-url>chowza.ng</span>
+                    </div>
+                    <img src="assets/images/quests/chowza/cover.jpg"
+                      alt="Chowza marketing site styled as a yellow Lagos Danfo bus" data-stage-img>
+                  </div>
+                  <button class="media-hit" type="button" data-open-quest="chowza"><span class="sr-only">Open Chowza
+                      full breakdown</span></button>
+                  <button class="stage-nav stage-nav--prev" type="button" data-inline-prev
+                    aria-label="Previous Chowza screen">‹</button>
+                  <button class="stage-nav stage-nav--next" type="button" data-inline-next
+                    aria-label="Next Chowza screen">›</button>
+                </figure>
+                <div class="quest-caption">
+                  <span data-stage-caption>1 / 11 · Danfo bus marketing site</span>
+                  <span class="dialog-kind-pill" data-stage-kind>Desktop</span>
+                </div>
+                <div class="quest-tabs" role="group" aria-label="Chowza screens" data-inline-tabs></div>
+              </div>
+
+              <div class="quest-info">
+                <h2 class="quest-title">Chowza</h2>
+                <p class="quest-tagline">Even lazy man go chop — hot Nigerian food, wrapped in Lagos street culture.</p>
+                <p class="quest-desc">A food delivery app designed around an original visual language called
+                  <strong>“Danfo”</strong> — opening with a 3-stop interactive Danfo bus ride where you tap Jollof,
+                  Suya, or Zobo to load the roof while the sky shifts from bright Lagos noon to night, flowing straight
+                  into Customer, Seller, and Dispatch Rider apps.
+                </p>
+
+                <dl class="quest-specs">
+                  <div class="quest-spec">
+                    <dt>Design language</dt>
+                    <dd>Custom “Danfo” UI primitive kit</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Three-sided flows</dt>
+                    <dd>Customer · Seller · Dispatch Rider</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Signature UX</dt>
+                    <dd>3-stop Danfo bus onboarding ride</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Persistence</dt>
+                    <dd>Auth, Cart, Location &amp; Cravings</dd>
+                  </div>
+                </dl>
+
+                <ul class="tag-list tag-list--sm">
+                  <li>React Native</li>
+                  <li>Expo</li>
+                  <li>TypeScript</li>
+                  <li>React Navigation</li>
+                  <li>Custom SVG Art</li>
+                  <li>HTML / CSS / JS</li>
+                </ul>
+
+                <div class="quest-actions">
+                  <a class="btn btn-primary btn-sm" href="quests/chowza.html">Full page &amp; all 11 screens →</a>
+                  <button class="btn btn-sm" type="button" data-open-quest="chowza">Quick modal</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== 03 · OWLI ==================== -->
+          <article class="quest-dossier" id="owli" data-quest="owli" style="--q-accent:#ff4f12; --q-on:#faf7f0"
+            data-reveal>
+            <header class="quest-dossier__head">
+              <span class="quest-dossier__id"><i class="quest-swatch" aria-hidden="true"></i>SQ—03 · Intelligent
+                Learning Environment</span>
+              <span>Next.js 16 app + Postgres schema · 12 live screens</span>
+            </header>
+
+            <div class="quest-dossier__grid">
+              <div class="quest-stage-col">
+                <figure class="quest-stage" data-kind="web" data-cursor="Zoom">
+                  <div class="stage-device">
+                    <div class="stage-chrome" aria-hidden="true">
+                      <i></i><i></i><i></i>
+                      <span data-stage-url>owli.study</span>
+                    </div>
+                    <img src="assets/images/quests/owli/cover.jpg"
+                      alt="OWLI landing page — From huh? to oh. with tracking owl mark" data-stage-img>
+                  </div>
+                  <button class="media-hit" type="button" data-open-quest="owli"><span class="sr-only">Open OWLI full
+                      breakdown</span></button>
+                  <button class="stage-nav stage-nav--prev" type="button" data-inline-prev
+                    aria-label="Previous OWLI screen">‹</button>
+                  <button class="stage-nav stage-nav--next" type="button" data-inline-next
+                    aria-label="Next OWLI screen">›</button>
+                </figure>
+                <div class="quest-caption">
+                  <span data-stage-caption>1 / 12 · Landing — From huh? to oh.</span>
+                  <span class="dialog-kind-pill" data-stage-kind>Desktop</span>
+                </div>
+                <div class="quest-tabs" role="group" aria-label="OWLI screens" data-inline-tabs></div>
+              </div>
+
+              <div class="quest-info">
+                <h2 class="quest-title">OWLI</h2>
+                <p class="quest-tagline">From huh? to oh — an intelligent learning environment that actually makes ideas
+                  stick.</p>
+                <p class="quest-desc">AI made answers free, not understanding. From its split-orange signup and 5-step
+                  sky onboarding into <strong>Tonight’s Session</strong>, Socratic AI Tutor, <strong>FSRS spaced
+                    repetition</strong> + JAMB/WAEC/NECO banks, the interactive <strong>Night Sky</strong> mastery
+                  constellation, private <strong>Study Circles</strong>, and arcade breaks — every screen fights the
+                  illusion of competence.</p>
+
+                <dl class="quest-specs">
+                  <div class="quest-spec">
+                    <dt>Memory engine</dt>
+                    <dd>FSRS scheduler + Bloom mastery</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Visual system</dt>
+                    <dd>“Bone, Ink &amp; Signal” + live Gaze</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Social &amp; Play</dt>
+                    <dd>Circles · DMs · Duels · Minimax</dd>
+                  </div>
+                  <div class="quest-spec">
+                    <dt>Data blueprint</dt>
+                    <dd>Postgres + pgvector + RLS policies</dd>
+                  </div>
+                </dl>
+
+                <ul class="tag-list tag-list--sm">
+                  <li>Next.js 16</li>
+                  <li>React 19</li>
+                  <li>Tailwind 4</li>
+                  <li>Motion</li>
+                  <li>ts-fsrs</li>
+                  <li>Zustand</li>
+                  <li>Drizzle + pgvector</li>
+                </ul>
+
+                <div class="quest-actions">
+                  <a class="btn btn-primary btn-sm" href="quests/owli.html">Full page &amp; all 12 screens →</a>
+                  <button class="btn btn-sm" type="button" data-open-quest="owli">Quick modal</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full breakdown dialog -->
+    <dialog class="project-dialog" id="quest-dialog" aria-labelledby="dialog-title">
+      <button class="icon-btn dialog-close" type="button" aria-label="Close breakdown">✕</button>
+      <div class="dialog-inner">
+        <div class="dialog-media">
+          <div class="dialog-stage" data-kind="web" data-field="stage">
+            <div class="stage-device">
+              <div class="stage-chrome" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span data-field="url">movo.to</span>
+              </div>
+              <img src="assets/images/quests/movo/cover.jpg" alt="" data-field="image">
+            </div>
+            <button class="stage-nav stage-nav--prev" type="button" data-stage-prev
+              aria-label="Previous screen">‹</button>
+            <button class="stage-nav stage-nav--next" type="button" data-stage-next aria-label="Next screen">›</button>
+          </div>
+          <div class="dialog-caption">
+            <span data-field="caption">Screen 1</span>
+            <span class="dialog-kind-pill" data-field="kind-label">Desktop · ← / →</span>
+          </div>
+          <div class="dialog-thumbs" role="group" aria-label="Side quest screens" data-field="thumbs"></div>
+        </div>
+        <div class="dialog-body">
+          <p class="eyebrow" data-field="meta">Side Quest</p>
+          <h2 id="dialog-title" data-field="title">Build</h2>
+          <dl class="dialog-facts">
+            <div>
+              <dt>Domain</dt>
+              <dd data-field="domain">—</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd data-field="status">—</dd>
+            </div>
+            <div>
+              <dt>Scope</dt>
+              <dd data-field="scope">—</dd>
+            </div>
+          </dl>
+          <p data-field="description"></p>
+          <h3>Engineering &amp; product depth</h3>
+          <ul class="feature-list" data-field="features"></ul>
+          <h3>Design direction</h3>
+          <p data-field="design"></p>
+          <h3>Stack</h3>
+          <ul class="tag-list tag-list--sm" data-field="stack"></ul>
+          <div class="dialog-links" data-field="links"></div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow">(Next) Want to collaborate on a bold product?</p>
+        <a class="footer-big" href="contact.html">Bring me a <span class="arrow-circle"
+            aria-hidden="true">→</span><br>hard problem</a>
+      </div>
+
+      <div class="footer-quick">
+        <button class="quick-btn" type="button" data-copy-email="fikayomishonuyi@gmail.com" data-cursor="Copy">
+          <span class="quick-btn__k" data-copy-label>Copy email</span>
+          <span class="quick-btn__v">fikayomishonuyi@gmail.com</span>
+          <span class="quick-btn__i" data-copy-icon aria-hidden="true">⧉</span>
+        </button>
+        <a class="quick-btn quick-btn--cv" href="assets/cv/Fikayomi-Shonuyi-CV.pdf" download data-cursor="Grab CV">
+          <span class="quick-btn__k">Résumé · PDF</span>
+          <span class="quick-btn__v">Download CV</span>
+          <span class="quick-btn__i" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-label">Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="side-quests.html">Side Quests</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Techflame-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/fikayomishonuyi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/FikayomiDev" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+            <li><a href="https://www.instagram.com/fikayomi.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Lagos, Nigeria</h2>
+          <p class="footer-clock" data-clock>--:--:-- WAT</p>
+          <p class="footer-small">West Africa Time · UTC+1</p>
+        </div>
+        <div class="footer-top">
+          <button class="btn btn-sm to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Fikayomi Shonuyi.</p>
+        <p>Built with intention · NG → World</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

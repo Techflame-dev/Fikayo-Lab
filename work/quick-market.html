@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Market — Case Study | FIKAYOMI.</title>
+  <meta name="description"
+    content="Case study: Quick Market by Meerge Africa — planned bulk-grocery buying for Lagos households, Node.js & AWS ordering/subscription APIs, and Meerge's in-house AI meal planner.">
+  <meta name="theme-color" content="#0e0e0c">
+  <meta property="og:title" content="Quick Market — Case Study · Fikayomi Shonuyi">
+  <meta property="og:description"
+    content="Plan ahead. Save big. Eat better — Node.js & AWS subscription APIs and an in-house AI meal planner powering Lagos bulk-grocery cycles.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://fikayomi-shonuyi.vercel.app/assets/images/projects/quick-market.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/quest-page.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('fikayomi-theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      window.addEventListener('load', function () { if (!window.FikPortfolio) root.classList.remove('js'); });
+    })();
+  </script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quest-page.js" defer></script>
+</head>
+
+<body class="qpage wpage--acid">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="FIKAYOMI. home">FIKAYOMI<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li style="--i:0"><a href="../index.html"><span class="nav-num">01</span>Home</a></li>
+          <li style="--i:1"><a href="../about.html"><span class="nav-num">02</span>About</a></li>
+          <li style="--i:2"><a href="../work.html" aria-current="page"><span class="nav-num">03</span>Work</a></li>
+          <li style="--i:3"><a href="../side-quests.html"><span class="nav-num">04</span>Side Quests</a></li>
+          <li style="--i:4"><a href="../contact.html"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <p class="nav-note">Backend &amp; Full-Stack Engineer · Lagos, Nigeria</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="qhero" aria-labelledby="case-title">
+      <div class="container">
+        <div class="qhero__top">
+          <a class="qback" href="../work.html">← All Work</a>
+          <a class="qlive-pill" href="https://kittchens.com/" target="_blank" rel="noopener">Visit kittchens.com ↗</a>
+        </div>
+
+        <div class="qhero__grid">
+          <div>
+            <p class="qhero__id"><i aria-hidden="true"></i>Case Study · 01 / 08 · Quick Commerce &amp; AI</p>
+            <h1 class="qhero__title" id="case-title" data-split>Quick Market</h1>
+            <p class="qhero__hook">Plan ahead. <em>Save big. Eat better.</em></p>
+            <p class="qhero__sub">Planned bulk-grocery buying for Lagos households built by <strong>Meerge
+                Africa</strong> on Kittchens — backed by Node.js &amp; AWS ordering/subscription APIs and Meerge's
+              in-house AI meal planner.</p>
+          </div>
+
+          <nav class="jump-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#overview">Overview <span>01</span></a></li>
+              <li><a href="#challenge">The Challenge <span>02</span></a></li>
+              <li><a href="#flow">Weekly Cycle <span>03</span></a></li>
+              <li><a href="#features">Key Features <span>04</span></a></li>
+              <li><a href="#screens">Screens &amp; Outcome <span>05</span></a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <dl class="qmeta">
+          <div>
+            <dt>Role</dt>
+            <dd>Backend Developer · Meerge Africa</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Web App · Node.js APIs</dd>
+          </div>
+          <div>
+            <dt>Built With</dt>
+            <dd>Node.js · AWS · In-house AI · Next.js</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd><a href="https://kittchens.com/" target="_blank" rel="noopener">kittchens.com ↗</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ HERO COVER ============ -->
+    <section class="qcover-wrap" aria-label="Quick Market homepage showcase">
+      <div class="container">
+        <figure class="qcover" data-reveal>
+          <div class="qcover__stage" data-cursor="Zoom">
+            <div class="qbrowser">
+              <div class="qbrowser__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="qbrowser__url">kittchens.com</span>
+              </div>
+              <img src="../assets/images/projects/quick-market.jpg"
+                alt="Quick Market by Meerge Africa — homepage" width="1400" height="705">
+            </div>
+            <button class="qshot__hit" type="button"
+              data-lightbox-src="../assets/images/projects/quick-market.jpg" data-lightbox-kind="web"
+              data-lightbox-url="kittchens.com"
+              data-lightbox-title="01 · Quick Market — Homepage"
+              data-lightbox-desc="Bulk-grocery value proposition, area selector across Lagos neighbourhoods, and weekly ordering rhythm."
+              aria-label="Inspect Quick Market Homepage"></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01. OVERVIEW ============ -->
+    <section class="qblock" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(01) Overview</p>
+          <h2 class="qblock__title" id="overview-title">Making everyday food in Lagos cheaper and predictable.</h2>
+        </div>
+
+        <div class="qstory-grid">
+          <p class="qbig" data-reveal>A planned bulk-grocery platform that turns weekly order batching into real savings
+            for Lagos households — built by Meerge Africa on Kittchens.</p>
+          <div class="qprose" data-reveal>
+            <p>Most grocery platforms buy per order, so customers keep paying retail markups on staples they buy every
+              single month anyway. <strong>Quick Market</strong> batches household orders into predictable weekly cycles
+              and sources in bulk — passing that price gap directly back to customers.</p>
+            <p>It runs on a clear rhythm: orders open <strong>Sunday to Tuesday</strong>, deliveries go out
+              <strong>Thursday to Saturday</strong>, and every price is computed by neighbourhood across Yaba, Ikeja,
+              Surulere, Lekki Phase 1 &amp; 2, and Ikoyi.</p>
+            <p>As a Backend Developer at Meerge Africa, I engineered Quick Market's <strong>ordering and subscription
+                APIs</strong> on Node.js and AWS — powering 2, 4, 6, or unlimited-order monthly plans, cycle cutoffs,
+              and scheduled fulfilment. I also built Meerge's <strong>AI meal planner end-to-end</strong> on a custom
+              in-house model that generates a week of meals around household budget and diet, then turns the plan
+              straight into a Quick Market cart.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02. THE CHALLENGE ============ -->
+    <section class="qblock" id="challenge" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(02) The challenge</p>
+          <h2 class="qblock__title" id="challenge-title">Three operational constraints behind the savings.</h2>
+        </div>
+
+        <ol class="qpillars">
+          <li data-reveal>
+            <span class="qpillars__num">01 · Food Inflation</span>
+            <h3>Food keeps getting pricier</h3>
+            <p>Lagos households pay retail per-order prices for beans, rice, tubers, and protein they restock every
+              month regardless.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.08s">
+            <span class="qpillars__num">02 · Cycle Discipline</span>
+            <h3>Batching on a strict schedule</h3>
+            <p>Bulk sourcing only works when demand aggregates reliably, so weekly order cutoffs, subscription credits,
+              and delivery slots must stay rock-solid.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.16s">
+            <span class="qpillars__num">03 · Lagos Geography</span>
+            <h3>Prices that change by area</h3>
+            <p>Logistics and sourcing costs differ across Mainland and Island zones — every item price, plan, and
+              delivery window adapts to where the customer lives.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 03. HOW IT WORKS ============ -->
+    <section class="qblock" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(03) How it works</p>
+          <h2 class="qblock__title" id="flow-title">Four steps, one weekly cycle.</h2>
+        </div>
+
+        <ol class="csteps">
+          <li data-reveal>
+            <h3>Choose your location</h3>
+            <p>Pricing and fulfilment windows tailor immediately to Yaba, Ikeja, Surulere, Lekki Phase 1 &amp; 2, or
+              Ikoyi.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.06s">
+            <h3>Pick a plan</h3>
+            <p>Choose 2, 4, 6, or unlimited monthly orders so household food spend stays predictable.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.12s">
+            <h3>Place your order</h3>
+            <p>Orders open Sunday to Tuesday — browse produce, or let Meerge's AI meal planner build your basket around
+              your budget.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.18s">
+            <h3>Get doorstep delivery</h3>
+            <p>Each cycle is procured in bulk mid-week and dispatched Thursday to Saturday straight to your door.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 04. KEY FEATURES ============ -->
+    <section class="qblock" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(04) Key features &amp; backend scope</p>
+          <h2 class="qblock__title" id="features-title">Engineered for recurring Lagos commerce.</h2>
+        </div>
+
+        <ul class="qarch-grid">
+          <li class="qarch-card" data-reveal>
+            <span class="qarch-card__tag">01 · Node.js + AWS APIs</span>
+            <h3>Subscription &amp; Order Window Engine</h3>
+            <p>Manages 2, 4, 6, and unlimited-order monthly entitlements, Sunday–Tuesday ordering cutoffs, and clean
+              weekly batching.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.05s">
+            <span class="qarch-card__tag">02 · Custom In-House AI</span>
+            <h3>Budget-First AI Meal Planner</h3>
+            <p>Built end-to-end on Meerge's own model — generates realistic Nigerian weekly meal plans from budget and
+              dietary constraints, then converts them into a live cart.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.1s">
+            <span class="qarch-card__tag">03 · Geo-Aware Pricing</span>
+            <h3>Zone-Based Lagos Pricing</h3>
+            <p>Every SKU resolves accurately per neighbourhood across six Lagos delivery zones so customers see exact
+              out-of-pocket costs upfront.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.15s">
+            <span class="qarch-card__tag">04 · Transparent Savings</span>
+            <h3>Side-by-Side Price Comparison</h3>
+            <p>Shows the real bulk gap right on the page — e.g. a 50kg bag of beans at ₦43,566 compared to ₦75,229 at
+              standard retail.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.2s">
+            <span class="qarch-card__tag">05 · Shared Baskets</span>
+            <h3>Group Buying</h3>
+            <p>Allows neighbours and families to split bulk bags of grains, tubers, and protein to unlock wholesale
+              rates together.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.25s">
+            <span class="qarch-card__tag">06 · Fulfilment</span>
+            <h3>Scheduled Thursday–Saturday Drops</h3>
+            <p>Predictable delivery slots coordinated per zone so bulk produce arrives fresh without erratic courier
+              fees.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 05. SCREENS ============ -->
+    <section class="qblock" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(05) Screens · Click any screen to zoom</p>
+          <h2 class="qblock__title" id="screens-title">Desktop &amp; mobile product walkthrough.</h2>
+        </div>
+
+        <div class="wscreens-grid">
+          <figure class="qshot qshot--browser qshot--lead" data-reveal>
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">kittchens.com</span></div>
+                <img src="../assets/images/projects/quick-market/desk-1.jpg"
+                  alt="Quick Market — Side-by-side price comparison table" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/quick-market/desk-1.jpg" data-lightbox-kind="web"
+                data-lightbox-url="kittchens.com"
+                data-lightbox-title="02 · Side-by-Side Price Comparison"
+                data-lightbox-desc="Transparent breakdown comparing Quick Market bulk-cycle prices against standard retail across staple foods."
+                aria-label="Inspect Price Comparison"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">02 / 05</span><span>Desktop · Pricing</span></div>
+              <h4>Market Price Comparison</h4>
+              <p>Makes the bulk-buying advantage immediately measurable before a household commits to a plan.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--phone" data-reveal style="--reveal-delay:.08s">
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qphone">
+                <img src="../assets/images/projects/quick-market/phone-0.jpg"
+                  alt="Quick Market — Mobile view" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/quick-market/phone-0.jpg" data-lightbox-kind="phone"
+                data-lightbox-title="03 · Quick Market Mobile Experience"
+                data-lightbox-desc="Thumb-friendly mobile shopping and zone pricing tailored for Lagos shoppers on the go."
+                aria-label="Inspect Mobile View"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">03 / 05</span><span>Mobile · Responsive</span></div>
+              <h4>Mobile Ordering</h4>
+              <p>Fast mobile layout for weekly restocking and area selection.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--browser qshot--half" data-reveal>
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">kittchens.com</span></div>
+                <img src="../assets/images/projects/quick-market/desk-3.jpg"
+                  alt="Quick Market — Tubers, fresh produce and protein catalogue" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/quick-market/desk-3.jpg" data-lightbox-kind="web"
+                data-lightbox-url="kittchens.com"
+                data-lightbox-title="04 · Tubers, Fresh Produce &amp; Protein"
+                data-lightbox-desc="Structured bulk catalogue covering everyday Nigerian staples — grains, tubers, produce, and protein."
+                aria-label="Inspect Produce Catalogue"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">04 / 05</span><span>Desktop · Catalogue</span></div>
+              <h4>Fresh Produce &amp; Protein</h4>
+              <p>Clean category structure for bulk staples bought every cycle.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--browser qshot--half" data-reveal style="--reveal-delay:.08s">
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">kittchens.com</span></div>
+                <img src="../assets/images/projects/quick-market/desk-4.jpg"
+                  alt="Quick Market — Four-step weekly order cycle" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/quick-market/desk-4.jpg" data-lightbox-kind="web"
+                data-lightbox-url="kittchens.com"
+                data-lightbox-title="05 · Weekly Order Cycle Flow"
+                data-lightbox-desc="Clear visual breakdown of location selection, subscription tiers, Sunday–Tuesday ordering, and Thursday–Saturday delivery."
+                aria-label="Inspect Weekly Cycle Flow"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">05 / 05</span><span>Desktop · Onboarding</span></div>
+              <h4>Weekly Cycle Explained</h4>
+              <p>Clarifies ordering and delivery windows in four scannable steps.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06. OUTCOME & STACK ============ -->
+    <section class="qblock" id="outcome" aria-labelledby="outcome-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(06) Outcome &amp; stack</p>
+          <h2 class="qblock__title" id="outcome-title">What shipped to production.</h2>
+        </div>
+
+        <ul class="cdone" data-reveal>
+          <li>Live in production at <strong>kittchens.com</strong>, delivering bulk groceries across six Lagos zones</li>
+          <li>Ordering &amp; subscription APIs on Node.js and AWS running monthly plans, weekly order cutoffs, and scheduled drops</li>
+          <li>In-house AI meal planner converting household budgets and diets directly into fulfilled Quick Market orders</li>
+        </ul>
+
+        <ul class="tag-list" data-reveal>
+          <li>Node.js</li>
+          <li>AWS</li>
+          <li>In-house AI</li>
+          <li>Next.js</li>
+          <li>Tailwind CSS</li>
+          <li>REST APIs</li>
+          <li>Subscriptions</li>
+        </ul>
+
+        <div class="bio-actions" style="margin-top:2rem" data-reveal>
+          <a class="btn btn-primary btn-sm" href="https://kittchens.com/" target="_blank" rel="noopener">Visit kittchens.com ↗</a>
+          <a class="btn btn-sm" href="../contact.html?topic=About%20Quick%20Market">Ask about this build →</a>
+          <a class="btn btn-sm" href="../work.html">← All 8 projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT CASE STUDY ============ -->
+    <section class="qnext-section" aria-label="Next case study">
+      <div class="container">
+        <a class="qnext" href="agreonpay.html" style="--next-bg:#16c784; --next-fg:#0a0a0a" data-cursor="Next project">
+          <span class="qnext__eyebrow">Next Case Study · 02 / 08</span>
+          <span class="qnext__arrow" aria-hidden="true">→</span>
+          <strong class="qnext__title">Agreonpay</strong>
+          <p class="qnext__sub">Farm to market, in one trusted app — Laravel backend, wallet, microloans &amp; cold-chain delivery.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox -->
+    <dialog class="qlightbox" id="quest-lightbox" aria-label="Screen viewer">
+      <button class="icon-btn dialog-close" type="button" aria-label="Close viewer">✕</button>
+      <div class="qlightbox__inner">
+        <div class="qlightbox__stage" data-kind="web" data-lb-stage>
+          <div class="stage-device">
+            <div class="stage-chrome" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span data-lb-url>kittchens.com</span>
+            </div>
+            <img src="../assets/images/projects/quick-market.jpg" alt="" data-lb-img>
+          </div>
+          <button class="stage-nav stage-nav--prev" type="button" data-lb-prev aria-label="Previous screen">‹</button>
+          <button class="stage-nav stage-nav--next" type="button" data-lb-next aria-label="Next screen">›</button>
+        </div>
+        <div class="qlightbox__bar">
+          <div class="qlightbox__info">
+            <span class="qlightbox__title" data-lb-title>Screen</span>
+            <span class="qlightbox__desc" data-lb-desc></span>
+          </div>
+          <div class="qlightbox__meta">
+            <span data-lb-count>1 / 5</span>
+            <span class="dialog-kind-pill" data-lb-kind>Desktop · ← / →</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow">(Next) Need backend infrastructure or an AI feature built right?</p>
+        <a class="footer-big" href="../contact.html">Let's build <span class="arrow-circle"
+            aria-hidden="true">→</span><br>something</a>
+      </div>
+
+      <div class="footer-quick">
+        <button class="quick-btn" type="button" data-copy-email="fikayomishonuyi@gmail.com" data-cursor="Copy">
+          <span class="quick-btn__k" data-copy-label>Copy email</span>
+          <span class="quick-btn__v">fikayomishonuyi@gmail.com</span>
+          <span class="quick-btn__i" data-copy-icon aria-hidden="true">⧉</span>
+        </button>
+        <a class="quick-btn quick-btn--cv" href="../assets/cv/Fikayomi-Shonuyi-CV.pdf" download data-cursor="Grab CV">
+          <span class="quick-btn__k">Résumé · PDF</span>
+          <span class="quick-btn__v">Download CV</span>
+          <span class="quick-btn__i" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-label">Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../work.html">Work</a></li>
+            <li><a href="../side-quests.html">Side Quests</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Techflame-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/fikayomishonuyi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/FikayomiDev" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+            <li><a href="https://www.instagram.com/fikayomi.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Lagos, Nigeria</h2>
+          <p class="footer-clock" data-clock>--:--:-- WAT</p>
+          <p class="footer-small">West Africa Time · UTC+1</p>
+        </div>
+        <div class="footer-top">
+          <button class="btn btn-sm to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Fikayomi Shonuyi.</p>
+        <p>Built with intention · NG → World</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

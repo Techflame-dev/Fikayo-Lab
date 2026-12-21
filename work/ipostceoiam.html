@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ipostCEOiam — Case Study | FIKAYOMI.</title>
+  <meta name="description"
+    content="Case study: ipostCEOiam — an ad-free social and publishing home for creators built with Next.js and Tailwind CSS, uniting short posts, live polls, voice notes, and long-form blogs.">
+  <meta name="theme-color" content="#0e0e0c">
+  <meta property="og:title" content="ipostCEOiam — Case Study · Fikayomi Shonuyi">
+  <meta property="og:description"
+    content="Your stories. Your voice. Your world — posts, live polls, voice DMs, and long-form blogs with zero ads or algorithm games.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://fikayomi-shonuyi.vercel.app/assets/images/projects/ipostceoiam.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/quest-page.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('fikayomi-theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      window.addEventListener('load', function () { if (!window.FikPortfolio) root.classList.remove('js'); });
+    })();
+  </script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quest-page.js" defer></script>
+</head>
+
+<body class="qpage wpage--cobalt">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-wipe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="FIKAYOMI. home">FIKAYOMI<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li style="--i:0"><a href="../index.html"><span class="nav-num">01</span>Home</a></li>
+          <li style="--i:1"><a href="../about.html"><span class="nav-num">02</span>About</a></li>
+          <li style="--i:2"><a href="../work.html" aria-current="page"><span class="nav-num">03</span>Work</a></li>
+          <li style="--i:3"><a href="../side-quests.html"><span class="nav-num">04</span>Side Quests</a></li>
+          <li style="--i:4"><a href="../contact.html"><span class="nav-num">05</span>Contact</a></li>
+        </ul>
+        <p class="nav-note">Backend &amp; Full-Stack Engineer · Lagos, Nigeria</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="qhero" aria-labelledby="case-title">
+      <div class="container">
+        <div class="qhero__top">
+          <a class="qback" href="../work.html">← All Work</a>
+          <a class="qlive-pill" href="https://www.ipostceoiam.com/" target="_blank" rel="noopener">Visit ipostceoiam.com ↗</a>
+        </div>
+
+        <div class="qhero__grid">
+          <div>
+            <p class="qhero__id"><i aria-hidden="true"></i>Case Study · 03 / 08 · Creator Platform</p>
+            <h1 class="qhero__title" id="case-title" data-split>ipostCEOiam</h1>
+            <p class="qhero__hook">Your stories. Your voice. <em>Your world.</em></p>
+            <p class="qhero__sub">An ad-free social and publishing home built for creators, thinkers, and innovators —
+              combining short posts, live polls, voice notes in DMs, and full editorial blogs in one calm interface.</p>
+          </div>
+
+          <nav class="jump-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#overview">Overview <span>01</span></a></li>
+              <li><a href="#challenge">The Challenge <span>02</span></a></li>
+              <li><a href="#flow">How It Works <span>03</span></a></li>
+              <li><a href="#features">Key Features <span>04</span></a></li>
+              <li><a href="#screens">Screens &amp; Outcome <span>05</span></a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <dl class="qmeta">
+          <div>
+            <dt>Role</dt>
+            <dd>Design &amp; Development</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Web App</dd>
+          </div>
+          <div>
+            <dt>Built With</dt>
+            <dd>Next.js · React · Tailwind CSS · TypeScript</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd><a href="https://www.ipostceoiam.com/" target="_blank" rel="noopener">ipostceoiam.com ↗</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ HERO COVER ============ -->
+    <section class="qcover-wrap" aria-label="ipostCEOiam homepage showcase">
+      <div class="container">
+        <figure class="qcover" data-reveal>
+          <div class="qcover__stage" data-cursor="Zoom">
+            <div class="qbrowser">
+              <div class="qbrowser__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="qbrowser__url">ipostceoiam.com</span>
+              </div>
+              <img src="../assets/images/projects/ipostceoiam.jpg"
+                alt="ipostCEOiam ad-free creator social platform homepage" width="1400" height="704">
+            </div>
+            <button class="qshot__hit" type="button"
+              data-lightbox-src="../assets/images/projects/ipostceoiam.jpg" data-lightbox-kind="web"
+              data-lightbox-url="ipostceoiam.com"
+              data-lightbox-title="01 · ipostCEOiam — Homepage"
+              data-lightbox-desc="Calm editorial landing introducing the multi-format, ad-free home for independent creators."
+              aria-label="Inspect ipostCEOiam Homepage"></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01. OVERVIEW ============ -->
+    <section class="qblock" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(01) Overview</p>
+          <h2 class="qblock__title" id="overview-title">Every creator format, without ads or algorithm games.</h2>
+        </div>
+
+        <div class="qstory-grid">
+          <p class="qbig" data-reveal>A social platform for creators, thinkers, and innovators to write, share, and
+            connect with people who actually chose to read them.</p>
+          <div class="qprose" data-reveal>
+            <p><strong>ipostCEOiam</strong> brings four distinct formats into one cohesive feed — short thoughts, live
+              community polls, voice notes inside direct messages, and full editorial blogs — so creators don't have to
+              fracture their audience across five disconnected platforms.</p>
+            <p>Discovery runs on transparent interest tags and creator communities rather than black-box engagement-bait
+              ranking, and the reading stream stays completely free of ads between posts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02. THE CHALLENGE ============ -->
+    <section class="qblock" id="challenge" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(02) The challenge</p>
+          <h2 class="qblock__title" id="challenge-title">Fixing what exhausts creators on legacy feeds.</h2>
+        </div>
+
+        <ol class="qpillars">
+          <li data-reveal>
+            <span class="qpillars__num">01 · Signal Over Noise</span>
+            <h3>Feeds built for ads</h3>
+            <p>Mainstream networks reward outrage and ad impressions. Creators needed a space where posts reach the
+              exact audience who followed them.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.08s">
+            <span class="qpillars__num">02 · Unified Toolset</span>
+            <h3>Every format, one place</h3>
+            <p>Micro-thoughts, live polls, voice DMs, and long-form essays usually require four separate subscriptions.
+              Uniting them cleanly without visual clutter was key.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.16s">
+            <span class="qpillars__num">03 · Fair Reach</span>
+            <h3>Discovery without gaming</h3>
+            <p>Getting discovered shouldn't depend on ad budgets or vanity follower counts — discovery flows through
+              shared interest tags and communities.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 03. HOW IT WORKS ============ -->
+    <section class="qblock" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(03) How it works</p>
+          <h2 class="qblock__title" id="flow-title">Three steps to a real audience.</h2>
+        </div>
+
+        <ol class="csteps">
+          <li data-reveal>
+            <h3>Set up your profile</h3>
+            <p>Claim a handle, write a clear bio, and pick creator interest tags — discoverable from day one.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.08s">
+            <h3>Post in any format</h3>
+            <p>Switch effortlessly between a quick thought, a voice note, a live poll, or a full long-form editorial
+              essay.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.16s">
+            <h3>Grow organically</h3>
+            <p>Connect with readers through interest-led feeds and creator groups — zero ad spend required.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 04. KEY FEATURES ============ -->
+    <section class="qblock" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(04) Key features</p>
+          <h2 class="qblock__title" id="features-title">Built around how creators actually publish.</h2>
+        </div>
+
+        <ul class="qarch-grid">
+          <li class="qarch-card" data-reveal>
+            <span class="qarch-card__tag">01 · Real-Time Feed</span>
+            <h3>Short Posts &amp; Live Polls</h3>
+            <p>Share quick reflections, run interactive community polls, and watch votes update cleanly in-stream.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.05s">
+            <span class="qarch-card__tag">02 · Human Messaging</span>
+            <h3>Voice Notes in DMs</h3>
+            <p>Send quick audio messages to collaborators and readers directly inside private messages — no typing
+              required.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.1s">
+            <span class="qarch-card__tag">03 · Long-Form</span>
+            <h3>Editorial Blog Editor</h3>
+            <p>A distraction-free writing canvas for deep essays, dispatches, and serialized newsletters living on the
+              same profile.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.15s">
+            <span class="qarch-card__tag">04 · Discovery</span>
+            <h3>Trending by Interest</h3>
+            <p>Browse posts and voices grouped strictly by chosen topics rather than opaque algorithmic boosts.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.2s">
+            <span class="qarch-card__tag">05 · Belonging</span>
+            <h3>Creator Communities</h3>
+            <p>Dedicated interest rooms and messaging spaces where thinkers collaborate openly, completely free to join.</p>
+          </li>
+          <li class="qarch-card" data-reveal style="--reveal-delay:.25s">
+            <span class="qarch-card__tag">06 · Calm Reading</span>
+            <h3>100% Ad-Free Feed</h3>
+            <p>No promoted posts, no intrusive banners, and no suggested junk interrupting the creators you follow.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 05. SCREENS ============ -->
+    <section class="qblock" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(05) Screens · Click any screen to zoom</p>
+          <h2 class="qblock__title" id="screens-title">Product surfaces across desktop &amp; mobile.</h2>
+        </div>
+
+        <div class="wscreens-grid">
+          <figure class="qshot qshot--browser qshot--lead" data-reveal>
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">ipostceoiam.com</span></div>
+                <img src="../assets/images/projects/ipostceoiam/desk-1.jpg"
+                  alt="ipostCEOiam — Built for how you actually create" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/ipostceoiam/desk-1.jpg" data-lightbox-kind="web"
+                data-lightbox-url="ipostceoiam.com"
+                data-lightbox-title="02 · Creator Tools Overview"
+                data-lightbox-desc="Showcasing multi-format publishing across short thoughts, live polls, voice notes, and long-form blogs."
+                aria-label="Inspect Creator Tools"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">02 / 05</span><span>Desktop · Tools</span></div>
+              <h4>Built for How You Create</h4>
+              <p>Introduces all four native publishing formats in one clear visual hierarchy.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--phone" data-reveal style="--reveal-delay:.08s">
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qphone">
+                <img src="../assets/images/projects/ipostceoiam/phone-0.jpg"
+                  alt="ipostCEOiam — Mobile view" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/ipostceoiam/phone-0.jpg" data-lightbox-kind="phone"
+                data-lightbox-title="03 · ipostCEOiam Mobile Experience"
+                data-lightbox-desc="Clean mobile typography and one-tap onboarding designed for daily reading and posting."
+                aria-label="Inspect Mobile View"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">03 / 05</span><span>Mobile · Responsive</span></div>
+              <h4>Mobile Reading &amp; Sign-Up</h4>
+              <p>Crisp typography and effortless thumb navigation on smaller screens.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--browser qshot--half" data-reveal>
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">ipostceoiam.com</span></div>
+                <img src="../assets/images/projects/ipostceoiam/desk-2.jpg"
+                  alt="ipostCEOiam — Ad-free feed with a live poll" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/ipostceoiam/desk-2.jpg" data-lightbox-kind="web"
+                data-lightbox-url="ipostceoiam.com"
+                data-lightbox-title="04 · Ad-Free Feed &amp; Live Poll"
+                data-lightbox-desc="Interactive preview of the clean creator stream with embedded live community polling."
+                aria-label="Inspect Ad-Free Feed"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">04 / 05</span><span>Desktop · Feed</span></div>
+              <h4>Ad-Free Feed &amp; Live Polls</h4>
+              <p>Demonstrates real-time community interaction free from promoted clutter.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="qshot qshot--browser qshot--half" data-reveal style="--reveal-delay:.08s">
+            <div class="qshot__stage" data-cursor="Zoom">
+              <div class="qbrowser">
+                <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">ipostceoiam.com</span></div>
+                <img src="../assets/images/projects/ipostceoiam/desk-3.jpg"
+                  alt="ipostCEOiam — Three steps to your audience" loading="lazy">
+              </div>
+              <button class="qshot__hit" type="button"
+                data-lightbox-src="../assets/images/projects/ipostceoiam/desk-3.jpg" data-lightbox-kind="web"
+                data-lightbox-url="ipostceoiam.com"
+                data-lightbox-title="05 · Creator Onboarding Steps"
+                data-lightbox-desc="Clear three-step journey from claiming a handle to publishing across formats and growing organically."
+                aria-label="Inspect Onboarding Steps"></button>
+            </div>
+            <figcaption class="qshot__cap">
+              <div class="qshot__meta"><span class="qshot__num">05 / 05</span><span>Desktop · Onboarding</span></div>
+              <h4>Three Steps to an Audience</h4>
+              <p>Reduces sign-up friction by laying out the entire creator flow upfront.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06. OUTCOME & STACK ============ -->
+    <section class="qblock" id="outcome" aria-labelledby="outcome-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(06) Outcome &amp; stack</p>
+          <h2 class="qblock__title" id="outcome-title">What shipped.</h2>
+        </div>
+
+        <ul class="cdone" data-reveal>
+          <li>Live in production at <strong>ipostceoiam.com</strong> — open and free for creators to join</li>
+          <li>Full account system, sign-in flow, creator profile customisation, and personal publishing dashboard</li>
+          <li>Unified multi-format stream supporting short posts, live polls, voice DMs, editorial blogs, and communities</li>
+        </ul>
+
+        <ul class="tag-list" data-reveal>
+          <li>Next.js</li>
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Tailwind CSS</li>
+          <li>Web App</li>
+        </ul>
+
+        <div class="bio-actions" style="margin-top:2rem" data-reveal>
+          <a class="btn btn-primary btn-sm" href="https://www.ipostceoiam.com/" target="_blank" rel="noopener">Visit ipostceoiam.com ↗</a>
+          <a class="btn btn-sm" href="../contact.html?topic=About%20ipostCEOiam">Ask about this build →</a>
+          <a class="btn btn-sm" href="../work.html">← All 8 projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT CASE STUDY ============ -->
+    <section class="qnext-section" aria-label="Next case study">
+      <div class="container">
+        <a class="qnext" href="builders-haven.html" style="--next-bg:#ffc60a; --next-fg:#15120d" data-cursor="Next project">
+          <span class="qnext__eyebrow">Next Case Study · 04 / 08</span>
+          <span class="qnext__arrow" aria-hidden="true">→</span>
+          <strong class="qnext__title">Builders Haven</strong>
+          <p class="qnext__sub">Building minds, character &amp; nations — dual-curriculum admissions flagship with interactive pillars.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox -->
+    <dialog class="qlightbox" id="quest-lightbox" aria-label="Screen viewer">
+      <button class="icon-btn dialog-close" type="button" aria-label="Close viewer">✕</button>
+      <div class="qlightbox__inner">
+        <div class="qlightbox__stage" data-kind="web" data-lb-stage>
+          <div class="stage-device">
+            <div class="stage-chrome" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span data-lb-url>ipostceoiam.com</span>
+            </div>
+            <img src="../assets/images/projects/ipostceoiam.jpg" alt="" data-lb-img>
+          </div>
+          <button class="stage-nav stage-nav--prev" type="button" data-lb-prev aria-label="Previous screen">‹</button>
+          <button class="stage-nav stage-nav--next" type="button" data-lb-next aria-label="Next screen">›</button>
+        </div>
+        <div class="qlightbox__bar">
+          <div class="qlightbox__info">
+            <span class="qlightbox__title" data-lb-title>Screen</span>
+            <span class="qlightbox__desc" data-lb-desc></span>
+          </div>
+          <div class="qlightbox__meta">
+            <span data-lb-count>1 / 5</span>
+            <span class="dialog-kind-pill" data-lb-kind>Desktop · ← / →</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow">(Next) Building a community or SaaS web app?</p>
+        <a class="footer-big" href="../contact.html">Let's build <span class="arrow-circle"
+            aria-hidden="true">→</span><br>something</a>
+      </div>
+
+      <div class="footer-quick">
+        <button class="quick-btn" type="button" data-copy-email="fikayomishonuyi@gmail.com" data-cursor="Copy">
+          <span class="quick-btn__k" data-copy-label>Copy email</span>
+          <span class="quick-btn__v">fikayomishonuyi@gmail.com</span>
+          <span class="quick-btn__i" data-copy-icon aria-hidden="true">⧉</span>
+        </button>
+        <a class="quick-btn quick-btn--cv" href="../assets/cv/Fikayomi-Shonuyi-CV.pdf" download data-cursor="Grab CV">
+          <span class="quick-btn__k">Résumé · PDF</span>
+          <span class="quick-btn__v">Download CV</span>
+          <span class="quick-btn__i" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-label">Pages</h2>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../work.html">Work</a></li>
+            <li><a href="../side-quests.html">Side Quests</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Elsewhere</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Techflame-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/fikayomishonuyi" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/FikayomiDev" target="_blank" rel="noopener">X / Twitter ↗</a></li>
+            <li><a href="https://www.instagram.com/fikayomi.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-label">Lagos, Nigeria</h2>
+          <p class="footer-clock" data-clock>--:--:-- WAT</p>
+          <p class="footer-small">West Africa Time · UTC+1</p>
+        </div>
+        <div class="footer-top">
+          <button class="btn btn-sm to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Fikayomi Shonuyi.</p>
+        <p>Built with intention · NG → World</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
