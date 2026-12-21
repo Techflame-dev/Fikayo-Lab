@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fikayomi-shonuyi.vercel.app/sitemap.xml
+Sitemap: https://fikayomishonuyi.vercel.app/sitemap.xml
