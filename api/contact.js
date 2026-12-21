@@ -108,7 +108,7 @@ function buildEmailContent({ name, email, topic, message }) {
     message,
     '----------------------------------------',
     '',
-    'Sent via fikayomishonuyi.vercel.app/contact.html',
+    'Sent via fikayomishonuyi.vercel.app/contact',
   ].join('\n');
 
   const safeName = escapeHtml(name);
@@ -165,7 +165,7 @@ function buildEmailContent({ name, email, topic, message }) {
       </tr>
       <tr>
         <td style="padding:16px 28px;border-top:1px solid #ecece6;font-size:12px;color:#7a7a72;">
-          Sent directly from <a href="https://fikayomishonuyi.vercel.app/contact.html" style="color:#55554e;">fikayomishonuyi.vercel.app</a>
+          Sent directly from <a href="https://fikayomishonuyi.vercel.app/contact" style="color:#55554e;">fikayomishonuyi.vercel.app</a>
         </td>
       </tr>
     </table>

@@ -1,5 +1,10 @@
+/* ==========================================================================
+   FIKAYOMI. — Work directory filtering & quick-view modal
+   ========================================================================== */
+(function () {
+  'use strict';
 
-const IMG = 'assets/images/projects/';
+  const IMG = 'assets/images/projects/';
 
 const PROJECTS = [
   {
@@ -356,7 +361,7 @@ function openProject(id) {
 
     const caseAnchor = document.createElement('a');
     caseAnchor.className = 'btn btn-primary btn-sm';
-    caseAnchor.href = `work/${project.id}.html`;
+    caseAnchor.href = `/work/${project.id}`;
     caseAnchor.textContent = `Full case study →`;
 
     const liveAnchor = document.createElement('a');

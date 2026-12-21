@@ -1,14 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/projects", "destination": "/work.html", "permanent": true },
-    { "source": "/projects.html", "destination": "/work.html", "permanent": true },
-    { "source": "/planner", "destination": "/side-quests.html", "permanent": true },
-    { "source": "/planner.html", "destination": "/side-quests.html", "permanent": true },
-    { "source": "/movo", "destination": "/quests/movo.html", "permanent": true },
-    { "source": "/chowza", "destination": "/quests/chowza.html", "permanent": true },
-    { "source": "/owli", "destination": "/quests/owli.html", "permanent": true }
+    { "source": "/projects", "destination": "/work", "permanent": true },
+    { "source": "/projects.html", "destination": "/work", "permanent": true },
+    { "source": "/planner", "destination": "/side-quests", "permanent": true },
+    { "source": "/planner.html", "destination": "/side-quests", "permanent": true },
+    { "source": "/movo", "destination": "/quests/movo", "permanent": true },
+    { "source": "/chowza", "destination": "/quests/chowza", "permanent": true },
+    { "source": "/owli", "destination": "/quests/owli", "permanent": true }
   ],
   "headers": [
     {

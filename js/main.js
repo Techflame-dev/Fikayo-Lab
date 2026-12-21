@@ -361,7 +361,8 @@
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin) return;
       if (url.pathname === window.location.pathname && url.hash) return;
-      if (!/(\.html?|\/)$/.test(url.pathname)) return;
+      const lastSegment = url.pathname.split('/').pop() || '';
+      if (lastSegment.includes('.') && !/\.html?$/i.test(lastSegment)) return;
 
       event.preventDefault();
       setNav(false);
@@ -566,7 +567,7 @@
             <div>
               <p class="jscene__text js-jtext"></p>
               <div class="jscene__tags js-jtags"></div>
-              <a class="text-link jscene__link js-jlink" href="about.html#journey" hidden></a>
+              <a class="text-link jscene__link js-jlink" href="/about#journey" hidden></a>
             </div>
           </div>
           <div class="jscene__ghost js-jghost" aria-hidden="true"></div>

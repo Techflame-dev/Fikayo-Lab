@@ -253,12 +253,12 @@
 
     const pageLink = document.createElement('a');
     pageLink.className = 'btn btn-primary btn-sm';
-    pageLink.href = `quests/${quest.id}.html`;
+    pageLink.href = `/quests/${quest.id}`;
     pageLink.textContent = `Open full ${quest.title} page →`;
 
     const talkLink = document.createElement('a');
     talkLink.className = 'btn btn-sm';
-    talkLink.href = `contact.html?topic=${encodeURIComponent(`About ${quest.title}`)}`;
+    talkLink.href = `/contact?topic=${encodeURIComponent(`About ${quest.title}`)}`;
     talkLink.textContent = `Ask about ${quest.title}`;
 
     const nextBtn = document.createElement('button');
