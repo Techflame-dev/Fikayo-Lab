@@ -39,11 +39,11 @@ const PROJECTS = [
   },
   {
     id: 'agreonpay',
-    title: 'Agreonpay',
-    meta: 'W—02 · Agro-commerce & Fintech',
-    role: 'Backend Developer',
+    title: 'AgreonPay',
+    meta: 'W—02 · Agritech, Fintech & AI · JekFarms',
+    role: 'Full-Stack & Fintech Architect',
     timeline: '2025 — Now',
-    platform: 'Mobile app backend · Website',
+    platform: 'Laravel 11 API · Next.js 15 Admin · React Native',
     screens: [
       { src: `${IMG}agreonpay.jpg`, label: 'Landing homepage', kind: 'web' },
       { src: `${IMG}agreonpay/desk-1.jpg`, label: 'App benefits', kind: 'web' },
@@ -51,20 +51,20 @@ const PROJECTS = [
       { src: `${IMG}agreonpay/desk-3.jpg`, label: 'Platform highlights', kind: 'web' },
       { src: `${IMG}agreonpay/phone-0.jpg`, label: 'Mobile view', kind: 'phone' },
     ],
-    description: 'A farm-to-market agro-commerce platform connecting farmers, vendors, and consumers in one trusted app — pairing direct farm sourcing with flexible payments, microloans, and cold-chain logistics.',
+    description: 'A full-stack agritech, fintech escrow, and AI commerce ecosystem spanning a modular Laravel 11 / PHP 8.4 API (880 routes), a 17-module Next.js 15 Admin Command Center built from scratch, and a 186-screen React Native / Expo mobile super-app.',
     features: [
-      'Built most of the mobile app’s core backend in Laravel — marketplace listings, orders, payments, and delivery workflows',
-      'Engineered the financial layer: in-app wallet, multi-rail checkout (transfer, card, mobile money, crypto), and consumer microloans',
-      'Direct consumer–farmer chatroom and organic vs. conventional produce categorisation',
-      'Cold-room logistics integration with partners including Monnify, ColdHubs, Bitnob, and Haulam',
+      'Architected the idempotent Escrow & Commission Engine in Laravel 11 (DB transactions, lockForUpdate() row locking, 8-decimal bcmath) plus Tier 0–3 KYC & Monnify v2 virtual account sync',
+      'Built the entire Next.js 15 / React 19 / TypeScript Admin Command Center from scratch — 17 live admin sections, BFF API proxy, 6-role RBAC, multi-channel MFA, and Maker-Checker bank-transfer approvals',
+      'Delivered AgriNova AI with a deterministic offline agronomy fallback, vendor fulfillment & photo-backed inspections, Split-Buy, AgroPoints, microloans, disputes, and live SQL analytics',
+      'Shipped real-time mobile Chat, AgriNova AI planners, dual Expo/FCM push, 33 PHPUnit feature test suites, and Expo SDK 57 / RN 0.86 native Android EAS build fixes',
     ],
-    challenge: 'Uniting farmers, vendors, and everyday consumers in one cohesive product while solving flexible food financing and temperature-controlled delivery for perishable goods.',
+    challenge: 'Solving buyer/farmer trust deficits, phone-first rural KYC compliance, dual-admin financial controls, and offline-resilient agronomy guidance across three tightly integrated production codebases.',
     outcomes: [
-      'Live at agreonpay.com.ng with Android & iOS distribution',
-      'Production Laravel API powering marketplace orders, wallet flows, and microloans',
-      'Integrated partner network spanning payments and cold-chain fulfilment',
+      'Authored 88 new backend app/ files (30 controllers, 24 models, 16 services) and 33 PHPUnit feature test suites gating PHP 8.4 CI/CD',
+      'Sole creator & architect of the 17-module Next.js 15 Admin Portal with live SQL GMV/escrow dashboards and two-admin Maker-Checker governance',
+      'Shipped mobile Chat, AgriNova AI workspaces, dual Expo/FCM push, and 5 critical Expo 57 / RN 0.86 Android EAS build fixes',
     ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Wallet & Microloans'],
+    stack: ['Laravel 11', 'PHP 8.4', 'Next.js 15', 'TypeScript', 'React Native 0.86', 'Monnify v2', 'AgriNova AI', 'PHPUnit'],
     live: { label: 'agreonpay.com.ng', href: 'https://agreonpay.com.ng/' },
   },
   {
@@ -359,17 +359,17 @@ function openProject(id) {
   field('thumbs').replaceChildren(...buildThumbs(project));
   showScreen(project, 0);
 
-    const caseAnchor = document.createElement('a');
-    caseAnchor.className = 'btn btn-primary btn-sm';
-    caseAnchor.href = `/work/${project.id}`;
-    caseAnchor.textContent = `Full case study →`;
+  const caseAnchor = document.createElement('a');
+  caseAnchor.className = 'btn btn-primary btn-sm';
+  caseAnchor.href = `work/${project.id}.html`;
+  caseAnchor.textContent = `Full case study →`;
 
-    const liveAnchor = document.createElement('a');
-    liveAnchor.className = 'btn btn-sm';
-    liveAnchor.href = project.live.href;
-    liveAnchor.target = '_blank';
-    liveAnchor.rel = 'noopener';
-    liveAnchor.textContent = `Visit ${project.live.label} ↗`;
+  const liveAnchor = document.createElement('a');
+  liveAnchor.className = 'btn btn-sm';
+  liveAnchor.href = project.live.href;
+  liveAnchor.target = '_blank';
+  liveAnchor.rel = 'noopener';
+  liveAnchor.textContent = `Visit ${project.live.label} ↗`;
 
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
@@ -377,7 +377,7 @@ function openProject(id) {
   nextBtn.textContent = `Next: ${nextProject.title} →`;
   nextBtn.addEventListener('click', () => openProject(nextProject.id));
 
-    field('links').replaceChildren(caseAnchor, liveAnchor, nextBtn);
+  field('links').replaceChildren(caseAnchor, liveAnchor, nextBtn);
 
   if (!dialog.open) {
     if (typeof dialog.showModal === 'function') dialog.showModal();

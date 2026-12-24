@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agreonpay — Case Study | FIKAYOMI.</title>
+  <title>AgreonPay — Full-Stack Fintech &amp; Agritech Case Study | FIKAYOMI.</title>
   <meta name="description"
-    content="Case study: Agreonpay — a farm-to-market agro-commerce platform powered by a Laravel backend, in-app wallet, flexible checkout, consumer microloans, and cold-chain logistics.">
+    content="Case study: AgreonPay (JekFarms) — full-stack agritech, fintech escrow, and AI commerce platform spanning a Laravel 11 API, Next.js 15 Admin Command Center, and React Native mobile app.">
   <meta name="theme-color" content="#0e0e0c">
-  <meta property="og:title" content="Agreonpay — Case Study · Fikayomi Shonuyi">
+  <meta property="og:title" content="AgreonPay — Case Study · Fikayomi Shonuyi">
   <meta property="og:description"
-    content="Farm to market, in one trusted app — core Laravel API, wallet, microloans, and cold-room delivery tracking.">
+    content="Escrow-protected agritech commerce, Tier 0–3 KYC &amp; Monnify v2, AgriNova AI, a 17-module Next.js 15 Admin Portal built from scratch, and React Native mobile features.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://fikayomishonuyi.vercel.app/assets/images/projects/agreonpay.jpg">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -90,21 +90,22 @@
 
         <div class="qhero__grid">
           <div>
-            <p class="qhero__id"><i aria-hidden="true"></i>Case Study · 02 / 08 · Agro-Commerce &amp; Fintech</p>
-            <h1 class="qhero__title" id="case-title" data-split>Agreonpay</h1>
-            <p class="qhero__hook">Farm to market, <em>in one trusted app.</em></p>
-            <p class="qhero__sub">A complete farm-to-market platform uniting farmers, vendors, and consumers — powered
-              by a core Laravel API handling marketplace orders, an in-app wallet, flexible checkout, consumer
-              microloans, and cold-chain delivery.</p>
+            <p class="qhero__id"><i aria-hidden="true"></i>Case Study · 02 / 08 · Agritech, Fintech &amp; AI · JekFarms</p>
+            <h1 class="qhero__title" id="case-title" data-split>AgreonPay</h1>
+            <p class="qhero__hook">Farm to market, <em>secured by escrow, KYC &amp; AI.</em></p>
+            <p class="qhero__sub">A full-stack Agritech, Fintech, and AI commerce ecosystem engineered for Nigeria's
+              agricultural supply chain — spanning a modular Laravel 11 backend API, a Next.js 15 enterprise admin
+              command center built from scratch, and a cross-platform React Native mobile super-app.</p>
           </div>
 
           <nav class="jump-nav" aria-label="On this page">
             <ul>
               <li><a href="#overview">Overview <span>01</span></a></li>
-              <li><a href="#challenge">The Challenge <span>02</span></a></li>
-              <li><a href="#flow">How It Works <span>03</span></a></li>
-              <li><a href="#features">Key Features <span>04</span></a></li>
-              <li><a href="#screens">Screens &amp; Outcome <span>05</span></a></li>
+              <li><a href="#architecture">Three Systems <span>02</span></a></li>
+              <li><a href="#engineering">Core Engineering <span>03</span></a></li>
+              <li><a href="#challenges">Security &amp; Controls <span>04</span></a></li>
+              <li><a href="#screens">Screens <span>05</span></a></li>
+              <li><a href="#outcome">Outcome &amp; Stack <span>06</span></a></li>
             </ul>
           </nav>
         </div>
@@ -112,19 +113,19 @@
         <dl class="qmeta">
           <div>
             <dt>Role</dt>
-            <dd>Backend Developer</dd>
+            <dd>Full-Stack &amp; Fintech Architect</dd>
           </div>
           <div>
             <dt>Timeline</dt>
             <dd>2025 — Present</dd>
           </div>
           <div>
-            <dt>Platform</dt>
-            <dd>Mobile App Backend · Web</dd>
+            <dt>Scope</dt>
+            <dd>Backend API · Admin Portal · Mobile</dd>
           </div>
           <div>
-            <dt>Built With</dt>
-            <dd>Laravel · PHP · MySQL · REST APIs</dd>
+            <dt>Platform Scale</dt>
+            <dd>880 API Routes · 17 Admin Modules · 186 Screens</dd>
           </div>
           <div>
             <dt>Live</dt>
@@ -135,7 +136,7 @@
     </section>
 
     <!-- ============ HERO COVER ============ -->
-    <section class="qcover-wrap" aria-label="Agreonpay homepage showcase">
+    <section class="qcover-wrap" aria-label="AgreonPay homepage showcase">
       <div class="container">
         <figure class="qcover" data-reveal>
           <div class="qcover__stage" data-cursor="Zoom">
@@ -145,150 +146,213 @@
                 <span class="qbrowser__url">agreonpay.com.ng</span>
               </div>
               <img src="../assets/images/projects/agreonpay.jpg"
-                alt="Agreonpay farm-to-market agro-commerce platform homepage" width="1400" height="706">
+                alt="AgreonPay farm-to-market agro-commerce platform homepage" width="1400" height="706">
             </div>
             <button class="qshot__hit" type="button"
               data-lightbox-src="../assets/images/projects/agreonpay.jpg" data-lightbox-kind="web"
               data-lightbox-url="agreonpay.com.ng"
-              data-lightbox-title="01 · Agreonpay — Landing Homepage"
-              data-lightbox-desc="Farm-to-market agro-commerce entry point highlighting direct sourcing, flexible checkout, and app downloads."
-              aria-label="Inspect Agreonpay Homepage"></button>
+              data-lightbox-title="01 · AgreonPay — Landing Homepage"
+              data-lightbox-desc="Farm-to-market agritech and fintech platform connecting farmers, vendors, and consumers across Nigeria."
+              aria-label="Inspect AgreonPay Homepage"></button>
           </div>
         </figure>
       </div>
     </section>
 
-    <!-- ============ 01. OVERVIEW ============ -->
+    <!-- ============ 01. OVERVIEW & PROBLEMS SOLVED ============ -->
     <section class="qblock" id="overview" aria-labelledby="overview-title">
       <div class="container">
         <div class="qblock__head">
-          <p class="eyebrow">(01) Overview</p>
-          <h2 class="qblock__title" id="overview-title">Connecting farms, food finance, and cold-chain fulfilment.</h2>
+          <p class="eyebrow">(01) Overview &amp; problems solved</p>
+          <h2 class="qblock__title" id="overview-title">Unifying farm commerce, escrow finance, and operations.</h2>
         </div>
 
         <div class="qstory-grid">
-          <p class="qbig" data-reveal>Agreonpay lets people buy fresh produce straight from the farmers and vendors who
-            grow and sell it — with real-time pricing, flexible financing, and temperature-controlled delivery.</p>
+          <p class="qbig" data-reveal>AgreonPay (built under JekFarms) brings farm-to-consumer e-commerce,
+            escrow-protected wallets, progressive KYC, agricultural credit, AgriNova AI, real-time messaging, and live
+            marketplace operations into one tightly integrated ecosystem.</p>
           <div class="qprose" data-reveal>
-            <p>Shoppers filter organic or conventional produce directly from verified sellers without middleman markups.
-              Behind the storefront sits the hardest engineering layer: <strong>payments and credit</strong> for buyers
-              who can't always pay upfront, and <strong>cold-chain logistics</strong> for perishable food that can't
-              wait.</p>
-            <p>As a Backend Developer on Agreonpay, I built most of the mobile app's core backend in
-              <strong>Laravel</strong> — architecting the REST APIs behind the marketplace, order lifecycle, multi-rail
-              payments, in-app wallet ledger, consumer microloans, and cold-chain delivery tracking.</p>
+            <p>Agricultural trade in emerging markets stalls when buyers won't prepay unfamiliar sellers, farmers fear
+              dispatching perishable produce without guaranteed settlement, and operations teams lack real-time escrow
+              and payout visibility.</p>
+            <p>Across <strong>three production repositories</strong>, I engineered the core fintech and commerce systems
+              on the <strong>Laravel 11 / PHP 8.4 API</strong>, architected and built the entire <strong>Next.js 15
+                Admin Command Center</strong> from scratch, and delivered real-time chat, AgriNova AI interactive
+              planners, push notifications, and Expo SDK 57 / React Native 0.86 native Android build fixes on mobile.</p>
           </div>
         </div>
+
+        <ol class="csteps" style="margin-top:clamp(2rem,4vw,3rem)">
+          <li data-reveal>
+            <h3>Trust deficit</h3>
+            <p>Solved with a pessimistically locked, idempotent Escrow Vault so buyer funds stay protected until order
+              fulfillment and quality inspection succeed.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.06s">
+            <h3>Financial &amp; identity friction</h3>
+            <p>Built phone-first onboarding (no email required for rural farmers) paired with progressive KYC Tiers 0–3
+              and Monnify Naira virtual bank accounts.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.12s">
+            <h3>Operational blindness</h3>
+            <p>Replaced guesswork with live SQL GMV/escrow analytics, bank-transfer variance review queues, and
+              two-admin Maker-Checker financial governance.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.18s">
+            <h3>Knowledge &amp; logistics gaps</h3>
+            <p>Paired cold-chain dispatch and photo-backed quality inspections with AgriNova AI — including an offline
+              agronomy fallback for low-connectivity farms.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============ 02. THE CHALLENGE ============ -->
-    <section class="qblock" id="challenge" aria-labelledby="challenge-title">
+    <!-- ============ 02. THREE INTEGRATED SYSTEMS ============ -->
+    <section class="qblock" id="architecture" aria-labelledby="arch-title">
       <div class="container">
         <div class="qblock__head">
-          <p class="eyebrow">(02) The challenge</p>
-          <h2 class="qblock__title" id="challenge-title">Three hard realities of Nigerian agro-commerce.</h2>
+          <p class="eyebrow">(02) Full-stack ecosystem</p>
+          <h2 class="qblock__title" id="arch-title">Three production systems, engineered end-to-end.</h2>
         </div>
 
         <ol class="qpillars">
           <li data-reveal>
-            <span class="qpillars__num">01 · Three-Sided Marketplace</span>
-            <h3>Three sides, one product</h3>
-            <p>Farmers need direct reach, vendors need inventory tools, and consumers need food they can trust — unified
-              into one coherent app that never feels fragmented.</p>
+            <span class="qpillars__num">01 · Core Fintech &amp; Commerce API</span>
+            <h3>Laravel 11 &amp; PHP 8.4 Backend</h3>
+            <p>Modular API exposing <strong>880 routes across 114 controllers, 132 models, 81 domain services, and 140
+                migrations</strong>. Authored 88 new domain files across escrow, KYC tiers, Monnify v2, fulfillment,
+              AgriNova AI, chat, push, and live SQL analytics — backed by <strong>33 PHPUnit feature test
+                suites</strong> gating CI/CD deployments.</p>
           </li>
           <li data-reveal style="--reveal-delay:.08s">
-            <span class="qpillars__num">02 · Flexible Food Finance</span>
-            <h3>Paying for food flexibly</h3>
-            <p>Not everyone can pay upfront before payday. Checkout had to orchestrate bank transfers, cards, mobile
-              money, crypto, an in-app wallet, and instant microloans.</p>
+            <span class="qpillars__num">02 · Sole Creator &amp; Primary Architect</span>
+            <h3>Next.js 15 Admin Command Center</h3>
+            <p>Built <strong>from scratch</strong> in Next.js 15 (App Router), React 19, TypeScript 5.8, Tailwind 4, and
+              Recharts across <strong>18 pages and 17 live operational modules</strong> — featuring a server-side BFF
+              proxy, 6-role RBAC, multi-channel MFA, signed private KYC document viewing, and Maker-Checker finance
+              workflows.</p>
           </li>
           <li data-reveal style="--reveal-delay:.16s">
-            <span class="qpillars__num">03 · Perishable Supply Chain</span>
-            <h3>Perishables don't wait</h3>
-            <p>Fruits, vegetables, meat, and dairy spoil rapidly — requiring cold-room coordination, temperature-safe
-              transport, and real-time delivery tracking.</p>
+            <span class="qpillars__num">03 · Feature &amp; Native Build Engineer</span>
+            <h3>React Native 0.86 / Expo 57 Super-App</h3>
+            <p>Cross-platform mobile app serving Customers, Farmers, Vendors, and Admins across <strong>186
+                screens</strong>. Delivered real-time chat, interactive AgriNova AI Farm, Food, and Shopping planners,
+              Expo/FCM push integration, and resolved five blocking Android EAS &amp; Hermes native build issues.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ 03. HOW IT WORKS ============ -->
-    <section class="qblock" id="flow" aria-labelledby="flow-title">
+    <!-- ============ 03. CORE SYSTEMS BUILT ============ -->
+    <section class="qblock" id="engineering" aria-labelledby="engineering-title">
       <div class="container">
         <div class="qblock__head">
-          <p class="eyebrow">(03) How it works</p>
-          <h2 class="qblock__title" id="flow-title">Four steps, farm to doorstep.</h2>
-        </div>
-
-        <ol class="csteps">
-          <li data-reveal>
-            <h3>Set your agro goal</h3>
-            <p>Choose organic or conventional produce, preferred farmers or vendors, and how you prefer to pay and
-              receive.</p>
-          </li>
-          <li data-reveal style="--reveal-delay:.06s">
-            <h3>Browse &amp; select</h3>
-            <p>Filter fruits, vegetables, meat, and staples from verified sellers with real-time pricing and stock
-              availability.</p>
-          </li>
-          <li data-reveal style="--reveal-delay:.12s">
-            <h3>Choose payment</h3>
-            <p>Pay via wallet, transfer, card, mobile money, or crypto — or apply for a consumer microloan with
-              transparent terms.</p>
-          </li>
-          <li data-reveal style="--reveal-delay:.18s">
-            <h3>Cold-chain delivery</h3>
-            <p>Temperature-controlled dispatch keeps perishables fresh with live tracking all the way to the door.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 04. KEY FEATURES ============ -->
-    <section class="qblock" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="qblock__head">
-          <p class="eyebrow">(04) Key features &amp; backend architecture</p>
-          <h2 class="qblock__title" id="features-title">Commerce, credit, and cold logistics under one API.</h2>
+          <p class="eyebrow">(03) Deep dive · What I built</p>
+          <h2 class="qblock__title" id="engineering-title">Fintech precision, AI resilience, and enterprise ops.</h2>
         </div>
 
         <ul class="qarch-grid">
           <li class="qarch-card" data-reveal>
-            <span class="qarch-card__tag">01 · Marketplace API</span>
-            <h3>Direct Farm Access</h3>
-            <p>Traceable produce directly from verified farmers and vendors — eliminating extra middleman layers and
-              keeping pricing honest.</p>
+            <span class="qarch-card__tag">01 · Escrow &amp; Settlement Engine</span>
+            <h3>Idempotent Escrow Vault &amp; Revenue Splits</h3>
+            <p>Architected the System Escrow Vault and Platform Revenue Wallet so every hold, release, and platform
+              commission runs inside <code>DB::transaction()</code> with pessimistic row locking
+              (<code>lockForUpdate()</code>), 8-decimal <code>bcmath</code> arithmetic, and deterministic idempotency
+              keys for zero double-spend risk.</p>
+            <span class="qarch-card__code">Laravel 11 · lockForUpdate() · bcmath · Idempotency Keys</span>
           </li>
+
           <li class="qarch-card" data-reveal style="--reveal-delay:.05s">
-            <span class="qarch-card__tag">02 · Fintech Credit</span>
-            <h3>In-App Wallet &amp; Consumer Microloans</h3>
-            <p>Built-in wallet balances and quick-access food microloans so households can buy fresh produce when needed
-              instead of waiting for payday.</p>
+            <span class="qarch-card__tag">02 · Compliance &amp; Rails</span>
+            <h3>Dynamic KYC Tiers 0–3 &amp; Monnify v2</h3>
+            <p>Built self-service and admin KYC verification enforcing velocity limits from Tier 0 (₦50K balance cap)
+              and Tier 1 (₦50K/day BVN/NIN) up to Tier 2 (₦500K/day ID &amp; address) and Tier 3 (₦10M/day corporate).
+              Added Monnify reserved account sync, phone/BVN mismatch diagnostics, and v2 account name resolution.</p>
+            <span class="qarch-card__code">Monnify v2 · Virtual Accounts · Tiered Velocity Limits</span>
           </li>
+
           <li class="qarch-card" data-reveal style="--reveal-delay:.1s">
-            <span class="qarch-card__tag">03 · Multi-Rail Checkout</span>
-            <h3>Pay Your Way</h3>
-            <p>Unified checkout supporting bank transfer, debit cards, mobile money, and cryptocurrency with partner
-              rails including Monnify and Bitnob.</p>
+            <span class="qarch-card__tag">03 · Enterprise Admin Portal</span>
+            <h3>17-Module Next.js 15 Command Center</h3>
+            <p>Engineered a config-driven workspace across Users, Marketplace, Storefront, Finance, Logistics, Support,
+              Marketing, AgroPoints, Community, AgriNova AI, Analytics, and Admin. Includes a server-side BFF proxy
+              streaming CSV/PDF reports, 6-role RBAC, multi-channel MFA (email, SMS, TOTP), staff invite activation, and
+              signed KYC document viewing.</p>
+            <span class="qarch-card__code">Next.js 15 · React 19 · TypeScript · BFF Proxy · Recharts</span>
           </li>
+
           <li class="qarch-card" data-reveal style="--reveal-delay:.15s">
-            <span class="qarch-card__tag">04 · Direct Trust</span>
-            <h3>Consumer–Farmer Chatroom</h3>
-            <p>Lets shoppers message growers directly, request custom bulk orders, and learn how produce is cultivated.</p>
+            <span class="qarch-card__tag">04 · Commerce &amp; Credit</span>
+            <h3>Fulfillment, Inspections &amp; Growth Engines</h3>
+            <p>Built core product CRUD, cart, checkout, and the full vendor fulfillment state machine (acceptance,
+              preparation, quality inspection with photo evidence, and dispatch). Authored Split-Buy group purchasing,
+              AgroPoints loyalty, agricultural microloans, disputes, referrals, promos, wishlists, and verified reviews.</p>
+            <span class="qarch-card__code">Vendor Fulfillment · Inspections · Split-Buy · Loans</span>
           </li>
+
           <li class="qarch-card" data-reveal style="--reveal-delay:.2s">
-            <span class="qarch-card__tag">05 · Fulfilment Network</span>
-            <h3>Cold-Room Logistics</h3>
-            <p>Dedicated cold-chain fulfilment partnered with ColdHubs and Haulam so fresh produce arrives crisp and
-              unspoiled.</p>
+            <span class="qarch-card__tag">05 · Applied AI</span>
+            <h3>AgriNova AI + Deterministic Offline Fallback</h3>
+            <p>Built AI domain tools for crop guidance, buyer matching, meal packages, and recipe generation — paired
+              with a deterministic offline agronomy fallback covering maize, cassava, rice, tomatoes/peppers, pest
+              triage, and farm profitability so rural farmers keep getting answers even when OpenAI is unreachable.</p>
+            <span class="qarch-card__code">OpenAI Tool Calling · Offline Agronomy Engine · Mobile Planners</span>
           </li>
+
           <li class="qarch-card" data-reveal style="--reveal-delay:.25s">
-            <span class="qarch-card__tag">06 · Discovery</span>
-            <h3>Organic vs. Conventional Categorisation</h3>
-            <p>Structured product taxonomy allowing buyers to compare farming practices and availability at a glance.</p>
+            <span class="qarch-card__tag">06 · Realtime, Push &amp; Mobile</span>
+            <h3>Chat, Communities, Dual Push &amp; EAS Builds</h3>
+            <p>Engineered real-time chat, community groups, polls, reactions, reporting, and dual push dispatch (Expo
+              Push API + FCM v1) across backend and mobile. Built mobile chat and AgriNova AI planner screens, and fixed
+              Expo SDK 57 / React Native 0.86 native Android builds (<code>ExpoReactHostFactory</code>, Hermes compiler
+              paths, drawable collisions, and EAS signing).</p>
+            <span class="qarch-card__code">Laravel Reverb · Expo Push &amp; FCM · React Native 0.86 · EAS</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ 04. SECURITY, GOVERNANCE & RELIABILITY ============ -->
+    <section class="qblock" id="challenges" aria-labelledby="challenges-title">
+      <div class="container">
+        <div class="qblock__head">
+          <p class="eyebrow">(04) Hard problems &amp; security controls</p>
+          <h2 class="qblock__title" id="challenges-title">Engineered for institutional-grade financial safety.</h2>
+        </div>
+
+        <ol class="csteps">
+          <li data-reveal>
+            <h3>Two-admin Maker-Checker governance</h3>
+            <p>Built a dedicated bank-transfer exception queue across API and Admin UI displaying live shortfall vs.
+              overpayment variance badges and strictly blocking requesting admins from self-approving payouts.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.05s">
+            <h3>Closing KYC velocity loopholes</h3>
+            <p>Hardened daily spend checks to aggregate completed outgoing volume plus all unresolved in-flight
+              transfers, purchases, and pending withdrawals via <code>bcadd</code> — stopping split-request limit
+              bypasses.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.1s">
+            <h3>Zero-pollution OTP registration</h3>
+            <p>Deferred user record creation until OTP verification succeeds, removed legacy demo bypass codes, and
+              added cooldown-protected 2FA resend, PIN OTP verification, and payout 2FA gates.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.15s">
+            <h3>Defense-in-depth upload &amp; model hardening</h3>
+            <p>Centralized filename sanitization blocking double/executable extensions with strict MIME checks, and
+              replaced loose Eloquent guards with explicit <code>$fillable</code> allowlists across commerce models.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.2s">
+            <h3>Live SQL analytics replacing mocks</h3>
+            <p>Refactored dashboard, analytics, and report endpoints to eliminate hardcoded numbers and compute real SQL
+              aggregations for GMV, period volume, escrow balances, and platform revenue.</p>
+          </li>
+          <li data-reveal style="--reveal-delay:.25s">
+            <h3>Zero-downtime deploy resilience</h3>
+            <p>Built super-admin destructive workflows with typed phrase confirmation, audit logs, and automatic batched
+              fallback if frontend and backend deployments roll out out of lockstep.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -306,19 +370,19 @@
               <div class="qbrowser">
                 <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">agreonpay.com.ng</span></div>
                 <img src="../assets/images/projects/agreonpay/desk-1.jpg"
-                  alt="Agreonpay — Benefits of the app" loading="lazy">
+                  alt="AgreonPay — Benefits of the app" loading="lazy">
               </div>
               <button class="qshot__hit" type="button"
                 data-lightbox-src="../assets/images/projects/agreonpay/desk-1.jpg" data-lightbox-kind="web"
                 data-lightbox-url="agreonpay.com.ng"
                 data-lightbox-title="02 · App Benefits &amp; Ecosystem"
-                data-lightbox-desc="Overview of direct farm access, microloans, multi-rail payments, and partner ecosystem."
+                data-lightbox-desc="Overview of direct farm access, escrow-protected wallets, microloans, and cold-chain logistics."
                 aria-label="Inspect App Benefits"></button>
             </div>
             <figcaption class="qshot__cap">
               <div class="qshot__meta"><span class="qshot__num">02 / 05</span><span>Desktop · Benefits</span></div>
               <h4>Platform Benefits</h4>
-              <p>Explains how direct sourcing, flexible credit, and logistics fit together.</p>
+              <p>Explains how direct sourcing, flexible credit, and cold-chain fulfilment fit together.</p>
             </figcaption>
           </figure>
 
@@ -326,18 +390,18 @@
             <div class="qshot__stage" data-cursor="Zoom">
               <div class="qphone">
                 <img src="../assets/images/projects/agreonpay/phone-0.jpg"
-                  alt="Agreonpay — Mobile homepage" loading="lazy">
+                  alt="AgreonPay — Mobile homepage" loading="lazy">
               </div>
               <button class="qshot__hit" type="button"
                 data-lightbox-src="../assets/images/projects/agreonpay/phone-0.jpg" data-lightbox-kind="phone"
-                data-lightbox-title="03 · Agreonpay Mobile Experience"
-                data-lightbox-desc="Mobile view leading directly into Google Play and App Store distribution."
+                data-lightbox-title="03 · AgreonPay Mobile Experience"
+                data-lightbox-desc="Mobile entry point supporting Customers, Farmers, Vendors, and Admins across 186 screens."
                 aria-label="Inspect Mobile View"></button>
             </div>
             <figcaption class="qshot__cap">
               <div class="qshot__meta"><span class="qshot__num">03 / 05</span><span>Mobile · Responsive</span></div>
               <h4>Mobile Landing</h4>
-              <p>Clean mobile presentation pointing straight to iOS &amp; Android downloads.</p>
+              <p>Clean mobile presentation leading directly into the cross-platform Expo / React Native app.</p>
             </figcaption>
           </figure>
 
@@ -346,19 +410,19 @@
               <div class="qbrowser">
                 <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">agreonpay.com.ng</span></div>
                 <img src="../assets/images/projects/agreonpay/desk-2.jpg"
-                  alt="Agreonpay — Browse and select flow" loading="lazy">
+                  alt="AgreonPay — Browse and select flow" loading="lazy">
               </div>
               <button class="qshot__hit" type="button"
                 data-lightbox-src="../assets/images/projects/agreonpay/desk-2.jpg" data-lightbox-kind="web"
                 data-lightbox-url="agreonpay.com.ng"
                 data-lightbox-title="04 · Browse &amp; Select Flow"
-                data-lightbox-desc="Step-by-step walkthrough of goal setting, produce filtering, checkout, and cold-chain delivery."
+                data-lightbox-desc="Step-by-step walkthrough from verified farm listings and escrow checkout to cold-chain delivery."
                 aria-label="Inspect Browse Flow"></button>
             </div>
             <figcaption class="qshot__cap">
               <div class="qshot__meta"><span class="qshot__num">04 / 05</span><span>Desktop · Workflow</span></div>
               <h4>Browse &amp; Select Flow</h4>
-              <p>Guides first-time shoppers from verified farm listings to doorstep tracking.</p>
+              <p>Guides shoppers from verified farm produce to escrow checkout and doorstep tracking.</p>
             </figcaption>
           </figure>
 
@@ -367,19 +431,19 @@
               <div class="qbrowser">
                 <div class="qbrowser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="qbrowser__url">agreonpay.com.ng</span></div>
                 <img src="../assets/images/projects/agreonpay/desk-3.jpg"
-                  alt="Agreonpay — Why Agreonpay stands out" loading="lazy">
+                  alt="AgreonPay — Why AgreonPay stands out" loading="lazy">
               </div>
               <button class="qshot__hit" type="button"
                 data-lightbox-src="../assets/images/projects/agreonpay/desk-3.jpg" data-lightbox-kind="web"
                 data-lightbox-url="agreonpay.com.ng"
                 data-lightbox-title="05 · Platform Highlights &amp; Partners"
-                data-lightbox-desc="Key differentiators and strategic integrations with Monnify, ColdHubs, Bitnob, and Haulam."
+                data-lightbox-desc="Key differentiators and integrations including Monnify, AreaConnect, ColdHubs, Bitnob, and Haulam."
                 aria-label="Inspect Platform Highlights"></button>
             </div>
             <figcaption class="qshot__cap">
               <div class="qshot__meta"><span class="qshot__num">05 / 05</span><span>Desktop · Highlights</span></div>
-              <h4>Why Agreonpay Stands Out</h4>
-              <p>Surfaces payment rails, cold-storage partners, and quality assurances.</p>
+              <h4>Why AgreonPay Stands Out</h4>
+              <p>Surfaces payment rails, logistics partners, and end-to-end quality assurances.</p>
             </figcaption>
           </figure>
         </div>
@@ -390,28 +454,47 @@
     <section class="qblock" id="outcome" aria-labelledby="outcome-title">
       <div class="container">
         <div class="qblock__head">
-          <p class="eyebrow">(06) Outcome &amp; stack</p>
-          <h2 class="qblock__title" id="outcome-title">What shipped.</h2>
+          <p class="eyebrow">(06) Outcome &amp; full tech stack</p>
+          <h2 class="qblock__title" id="outcome-title">What shipped across all three repos.</h2>
         </div>
 
         <ul class="cdone" data-reveal>
-          <li>Live at <strong>agreonpay.com.ng</strong> with Android (Google Play) and iOS (App Store) distribution</li>
-          <li>Production Laravel backend powering marketplace listings, order workflows, in-app wallet, and consumer microloans</li>
-          <li>Integrated partner ecosystem spanning payments and cold-chain fulfilment (Monnify, ColdHubs, Bitnob, Haulam)</li>
+          <li>Shipped core fintech, escrow, Tier 0–3 KYC, Monnify v2, fulfillment, AgriNova AI, chat, push, and live SQL
+            analytics across <strong>88 newly authored backend files</strong> (30 controllers, 24 models, 16 services)</li>
+          <li>Architected and built the entire <strong>Next.js 15 Admin Command Center</strong> from scratch (18 App
+            Router pages, 17 live admin sections, BFF API proxy, 6-role RBAC, multi-channel MFA, and Maker-Checker
+            queues)</li>
+          <li>Delivered real-time mobile <strong>Chat, AgriNova AI Farm/Food/Shopping planners, Expo/FCM push</strong>,
+            and resolved five Expo SDK 57 / React Native 0.86 Android EAS native build blockers</li>
+          <li>Authored and expanded <strong>33 PHPUnit feature test suites</strong> gating PHP 8.4 GitHub Actions
+            deployments with HMAC-SHA256 webhook verification</li>
         </ul>
 
         <ul class="tag-list" data-reveal>
-          <li>Laravel</li>
-          <li>PHP</li>
+          <li>Laravel 11</li>
+          <li>PHP 8.4</li>
+          <li>Next.js 15</li>
+          <li>React 19</li>
+          <li>TypeScript 5.8</li>
+          <li>React Native 0.86</li>
+          <li>Expo SDK 57</li>
+          <li>Tailwind CSS 4</li>
           <li>MySQL</li>
-          <li>REST APIs</li>
-          <li>Wallet &amp; Microloans</li>
-          <li>Cold-Chain Logistics</li>
+          <li>bcmath &amp; Escrow</li>
+          <li>Monnify v2</li>
+          <li>OpenAI / AgriNova AI</li>
+          <li>Laravel Reverb</li>
+          <li>Recharts</li>
+          <li>PHPUnit 11.5</li>
+          <li>Expo Push &amp; FCM</li>
+          <li>AreaConnect &amp; KudiSMS</li>
+          <li>Resend</li>
+          <li>GitHub Actions CI/CD</li>
         </ul>
 
         <div class="bio-actions" style="margin-top:2rem" data-reveal>
           <a class="btn btn-primary btn-sm" href="https://agreonpay.com.ng/" target="_blank" rel="noopener">Visit agreonpay.com.ng ↗</a>
-          <a class="btn btn-sm" href="/contact?topic=About%20Agreonpay">Ask about this build →</a>
+          <a class="btn btn-sm" href="/contact?topic=About%20AgreonPay">Ask about this build →</a>
           <a class="btn btn-sm" href="/work">← All 8 projects</a>
         </div>
       </div>
@@ -461,7 +544,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-cta">
-        <p class="eyebrow">(Next) Building a fintech, marketplace, or commerce backend?</p>
+        <p class="eyebrow">(Next) Building a fintech, marketplace, or full-stack product?</p>
         <a class="footer-big" href="/contact">Let's build <span class="arrow-circle"
             aria-hidden="true">→</span><br>something</a>
       </div>
