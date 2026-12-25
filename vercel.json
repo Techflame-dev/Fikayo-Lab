@@ -9,7 +9,8 @@
     { "source": "/planner.html", "destination": "/side-quests", "permanent": true },
     { "source": "/movo", "destination": "/quests/movo", "permanent": true },
     { "source": "/chowza", "destination": "/quests/chowza", "permanent": true },
-    { "source": "/owli", "destination": "/quests/owli", "permanent": true }
+    { "source": "/owli", "destination": "/quests/owli", "permanent": true },
+    { "source": "/assets/cv/Fikayomi-Shonuyi-CV.pdf", "destination": "/assets/cv/Fikayomi-Shonuyi-CV-v4.pdf", "permanent": true }
   ],
   "headers": [
     {
