@@ -7,7 +7,7 @@ The personal portfolio of **Fikayomi Shonuyi**, a Nigerian backend & full-stack 
 | Page | File | What's inside |
 | --- | --- | --- |
 | **01 Home** | `index.html` | Poster hero with duotone-to-color portrait pill, live Lagos (WAT) clock, pinned 2020–2026 cosine journey map, stacked showcase cards, full technical toolkit, Side Quests teaser, and room cards |
-| **02 About** | `about.html` | Experience (Meerge Africa, Agreonpay, Smean Global Consulting), 2020–2026 journey, full technical toolkit, vision & values, downloadable CV, and beyond-the-code stickers |
+| **02 About** | `about.html` | Experience (Meerge Africa, AgreonPay, Smean Global Consulting), 2020–2026 journey, full technical toolkit, vision & values, downloadable CV, and beyond-the-code stickers |
 | **03 Work** | `work.html` | Filterable directory of eight shipped backend systems & client websites with quick-view modals and links to full case studies |
 | **Case Studies** | `work/*.html` | Eight dedicated editorial case-study pages (`quick-market`, `agreonpay`, `ipostceoiam`, `builders-haven`, `yklc`, `natforge360`, `suulola-akinkunmi`, `famawode`) with challenges, architecture, 5-screen desktop+mobile walkthroughs, and fullscreen lightbox |
 | **04 Side Quests** | `side-quests.html` | Personal builds designed & engineered end-to-end — **Movo** (15 screens), **Chowza** (11 screens), and **OWLI** (12 screens) — with inline desktop/mobile switchers, quick modals, and full dedicated pages |

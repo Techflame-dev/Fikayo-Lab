@@ -40,8 +40,8 @@ const PROJECTS = [
   {
     id: 'agreonpay',
     title: 'AgreonPay',
-    meta: 'W—02 · Agritech, Fintech & AI · JekFarms',
-    role: 'Full-Stack & Fintech Architect',
+    meta: 'W—02 · Agritech, Fintech & AI',
+    role: 'Full-Stack & Fintech Engineer',
     timeline: '2025 — Now',
     platform: 'Laravel 11 API · Next.js 15 Admin · React Native',
     screens: [
